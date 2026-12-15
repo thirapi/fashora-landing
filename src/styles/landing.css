@@ -1,0 +1,315 @@
+/* Gaya dasar landing Fashora. Semua selektor di bawah .ec.
+   Warna: latar kabut biru → lavender → navy, aksen biru, stabilo biru-ungu,
+   tombol hijau WhatsApp, dan marquee bergradasi di akhir halaman.
+   Satu keluarga huruf: Schibsted Grotesk. Teks berisi informasi minimal 14px.  */
+
+.ec {
+    --sky-pagi: #f7f8fc;
+    --sky-siang: #ffffff;
+    --sky-sore: #f5f6fb;
+    --sky-senja: #f4f3fd;
+    --sky-petang: #efedfb;
+    --sky-malam: #0e1438;
+    --sky: var(--sky-pagi);
+    --ink: #141831;
+    --muted: #4b5170;
+    --line: rgba(20, 24, 49, 0.13);
+    --paper: #f4f5fb;
+    --muted-n: #b4b9d8;
+    --line-n: rgba(244, 245, 251, 0.16);
+    --blue: #3346e6;
+    --blue-ink: #2a38c2;
+    --violet: #6a2bd1;
+    --wa: #25d366;
+    --wa-h: #33e077;
+    --wa-ink: #062512;
+    --gut: max(20px, env(safe-area-inset-left, 0px));
+    --sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color-scheme: light;
+    background: var(--sky);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+.ec *, .ec *::before, .ec *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.ec img { max-width: 100%; height: auto; display: block; }
+.ec ul, .ec ol { list-style: none; }
+.ec a { color: inherit; }
+.ec :is(a, summary, button) { touch-action: manipulation; -webkit-tap-highlight-color: rgba(51, 70, 230, 0.15); }
+.ec b { font-weight: 700; }
+/* Stabilo biru → ungu (==teks== di content.ts) */
+.ec mark { background: linear-gradient(90deg, #b9c4ff, #d4c2ff) 0 88% / 100% 44% no-repeat; color: inherit; font-weight: 600; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ec-night mark { background: linear-gradient(90deg, #3a46a8, #5b3aa6) 0 90% / 100% 38% no-repeat; color: #fff; }
+.ec :is(a, button, summary):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+.ec :is(h1, h2, h3) { text-wrap: balance; }
+.ec p { text-wrap: pretty; }
+.ec section[id] { scroll-margin-top: 76px; }
+@media (prefers-reduced-motion: no-preference) { :root:has(.ec) { scroll-behavior: smooth; } }
+
+.ec-wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--gut); }
+@media (min-width: 960px) { .ec { --gut: 40px; } }
+
+/* Langit: tanpa JS (atau reduced motion) tiap section memakai warnanya sendiri; dengan motion, root yang berubah warna. */
+.ec [data-sky] { background: var(--here); }
+.ec.sky-on [data-sky] { background: transparent; }
+
+/* ───── Tombol ───── */
+.ec-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 0 22px; border-radius: 10px;
+    background: var(--wa); color: #f6f7fc !important; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap;
+    transition: background 0.2s;
+}
+.ec-btn:hover { background: var(--wa-h); }
+@media (max-width: 359px) { .ec-btn { font-size: 15px; padding: 0 16px; } }
+/* Pengaman layar sempit: tombol boleh turun baris bila tidak muat, tidak pernah melebar keluar layar. */
+@media (max-width: 400px) {
+    .ec-btn { max-width: 100%; white-space: normal; text-align: center; line-height: 1.25; padding: 10px 16px; gap: 8px; }
+    /* Header & bar bawah: selalu satu baris */
+    .ec-top .ec-btn, .ec-sticky .ec-btn { white-space: nowrap; padding: 0 12px; }
+    .ec-brand span { white-space: nowrap; font-size: 16px; }
+    .ec-top .ec-wrap { gap: 10px; }
+    .ec-sticky b { font-size: 14px; }
+}
+.ec-btn svg { width: 20px; height: 20px; flex: none; }
+.ec-btn.sm { min-height: 40px; padding: 0 14px; font-size: 15px; gap: 8px; }
+.ec-btn.sm svg { width: 17px; height: 17px; }
+
+/* ───── Bar atas ───── */
+.ec-top {
+    position: sticky; top: 0; z-index: 30;
+    background: color-mix(in srgb, var(--sky) 86%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+.ec-top .ec-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.ec-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.ec-brand span { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; line-height: 1.1; }
+.ec-top nav { display: none; }
+.ec-top { transition: background 0.3s, color 0.3s, border-color 0.3s; }
+.ec.is-night .ec-top { background: rgba(14, 20, 56, 0.92); color: var(--paper); border-bottom-color: var(--line-n); }
+@media (min-width: 960px) {
+    .ec-top nav { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+    .ec-top nav a { text-decoration: none; }
+    .ec-top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* ───── Hero (dua kolom ala halaman produk Mekari: teks + centang kiri, produk kanan) ───── */
+.ec-hero { padding: 20px 0 40px; overflow: clip; }
+.ec-hero h1 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.18; letter-spacing: -0.02em; font-weight: 700; max-width: 16ch; }
+.ec-hero .copy { display: grid; gap: 18px; justify-items: start; }
+.ec-hero .lead { font-size: 17px; color: var(--muted); max-width: 46ch; }
+.ec-hero .lead mark { color: var(--ink); }
+.ec-checks { display: grid; gap: 10px; }
+.ec-checks li { position: relative; padding-left: 30px; font-size: 16px; line-height: 1.45; }
+.ec-checks li::before {
+    content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--blue);
+    -webkit-mask: none;
+}
+.ec-checks li::after { content: ""; position: absolute; left: 7px; top: 6px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ec-hero .price { font-size: 15px; color: var(--muted); max-width: 46ch; padding-top: 16px; border-top: 1px solid var(--line); }
+.ec-hero .price b { color: var(--ink); font-size: 22px; letter-spacing: -0.01em; }
+.ec-hero .shop { position: relative; margin-top: 32px; }
+@media (min-width: 960px) {
+    .ec-hero { padding: 56px 0 48px; }
+    .ec-hero .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 56px; align-items: center; }
+    .ec-hero .shop { margin-top: 0; }
+}
+
+/* ───── Jendela etalase ───── */
+.ec-win { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 34px 70px -38px rgba(20, 24, 49, 0.45); }
+.ec-win .bar { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px; background: #f6f8f9; border-bottom: 1px solid var(--line); }
+.ec-win .bar i { width: 10px; height: 10px; border-radius: 50%; background: #d4dbe1; flex: none; }
+.ec-win .url {
+    display: flex; align-items: center; gap: 6px; margin: 0 auto; min-width: 0; max-width: 440px; width: 60%;
+    background: #fff; border: 1px solid var(--line); border-radius: 7px; height: 26px; padding: 0 10px;
+    font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden;
+}
+.ec-win .url svg { width: 13px; height: 13px; flex: none; }
+.ec-win .url [data-path] { overflow: hidden; text-overflow: ellipsis; }
+.ec-win .view { position: relative; }
+
+/* ───── Section umum ───── */
+.ec-sec { padding: 40px 0; }
+.ec-head { max-width: 780px; }
+.ec-head h2, .ec-faq-wrap h2, .ec-close h2 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.25; letter-spacing: -0.015em; font-weight: 700; }
+.ec-head p { margin-top: 14px; font-size: 18px; color: var(--muted); max-width: 60ch; }
+.ec-fine { margin-top: 16px; font-size: 14px; color: var(--muted); }
+@media (min-width: 960px) { .ec-sec { padding: 112px 0; } }
+
+/* ───── Etalase bekerja ───── */
+.ec-show { margin-top: 8px; }
+.ec-show .steps { display: none; }
+.ec-show .steps li { padding: 0 0 36px; }
+.ec-show .num { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 15px; font-weight: 800; color: #fff; background: var(--blue); }
+.ec-show h3 { margin-top: 12px; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 700; }
+.ec-show .steps p { margin-top: 8px; font-size: 16px; color: var(--muted); max-width: 46ch; }
+.ec-show .note { display: block; margin-top: 6px; font-size: 13px; font-style: italic; color: var(--muted); }
+.ec-show .stage { display: none; }
+/* Gambar Etalase = komposisi UI (sudah berbingkai browser): sudut membulat, satu rasio 3:2 supaya pergantian tidak melompat. */
+.ec-show .frame img, .ec-show .shot img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); }
+@media (min-width: 960px) {
+    .ec-show { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: 64px; margin-top: 56px; }
+    .ec-show .steps li { min-height: 46vh; padding: 6px 0 0 24px; border-left: 2px solid var(--line); transition: border-color 0.3s; }
+    .ec-show .steps li:last-child { min-height: 60vh; }
+    .ec-show .steps li .num { background: var(--muted); transition: background 0.3s; }
+    .ec-show .steps li.on { border-left-color: var(--blue); }
+    .ec-show .steps li.on .num { background: var(--blue); }
+    .ec-show .steps { display: block; }
+    .ec-show .stage { display: block; }
+    .ec-show .pin { position: sticky; top: 104px; }
+    .ec-show .frame { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s; }
+    .ec-show .frame:first-child { position: relative; }
+    .ec-show .frame.on { opacity: 1; }
+}
+
+/* ───── Situs klien ───── */
+.ec-sites { overflow: clip; }
+/* HP: carousel tanpa scrollbar bawaan, geser otomatis (motion.tsx) + titik indikator. Desktop: dipin & digeser oleh scroll. */
+.ec-rail { margin-top: 32px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.ec-rail::-webkit-scrollbar { display: none; }
+.ec-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+.ec-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(20, 24, 49, 0.22); cursor: pointer; transition: width 0.25s, background 0.25s; }
+.ec-dots button[aria-current="true"] { width: 24px; background: var(--blue); }
+.ec-dots button::before { content: ""; position: absolute; inset: -12px -4px; }
+.ec-dots button { position: relative; }
+@media (min-width: 960px) { .ec-dots { display: none; } }
+.ec-rail .track { display: flex; gap: 20px; padding-inline: max(var(--gut), calc((100vw - 1240px) / 2 + var(--gut))); width: max-content; }
+.ec-rail li { flex: none; width: min(84vw, 640px); scroll-snap-align: center; }
+.ec-rail a { display: block; text-decoration: none; }
+/* Tiga baris: nama, jenis usaha, domain. */
+.ec-rail .meta { display: grid; gap: 2px; margin-top: 14px; font-size: 16px; color: var(--muted); }
+.ec-rail .meta b { font-size: 18px; color: var(--ink); letter-spacing: -0.01em; }
+.ec-rail .meta .go { color: var(--blue-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ec-rail a:hover .ec-win { box-shadow: 0 40px 70px -34px rgba(20, 24, 49, 0.55); }
+.ec-rail.pinned { overflow: visible; }
+
+/* ───── Isi paket: kartu (desktop) / akordeon (HP) ───── */
+.ec-pack { display: none; }
+.ec-pack .group { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 24px; }
+.ec-pack h3 { font-size: 19px; letter-spacing: -0.01em; font-weight: 700; line-height: 1.3; margin-bottom: 16px; }
+.ec-pack-total { margin-top: 20px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+@media (min-width: 960px) {
+    .ec-pack { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .ec-pack-total { margin-top: 28px; font-size: 18px; }
+}
+
+/* ───── Akordeon HP (pola halaman produk Mekari): kotak berbingkai, satu terbuka ───── */
+.ec-acc { margin-top: 24px; display: grid; gap: 10px; }
+.ec-acc details { background: #fff; border: 1px solid var(--line); border-radius: 12px; transition: border-color 0.2s; }
+.ec-acc details[open] { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.ec-acc summary {
+    list-style: none; cursor: pointer; position: relative; display: flex; align-items: center; gap: 12px;
+    padding: 16px 48px 16px 16px; font-size: 16px; font-weight: 700; line-height: 1.35;
+}
+.ec-acc summary::-webkit-details-marker { display: none; }
+.ec-acc summary::after { content: "+"; position: absolute; right: 16px; top: 50%; translate: 0 -50%; font-size: 24px; font-weight: 400; color: var(--muted); transition: rotate 0.2s; }
+.ec-acc details[open] summary::after { rotate: 45deg; }
+.ec-acc summary small { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--muted); }
+.ec-acc summary .num { flex: none; width: 26px; height: 26px; font-size: 13px; }
+.ec-acc .body { padding: 0 16px 16px; display: grid; gap: 14px; }
+.ec-acc .body > p { font-size: 15px; color: var(--muted); }
+.ec-acc .ec-win { box-shadow: none; }
+@media (min-width: 960px) { .ec-acc { display: none; } }
+
+/* ───── Templat ───── */
+.ec-tpl { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ec-tpl li.big { grid-column: 1 / -1; }
+.ec-tpl :is(a, .nolink) { display: block; text-decoration: none; }
+.ec-tpl img { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+.ec-tpl .meta { display: grid; margin-top: 10px; }
+.ec-tpl .meta b { font-size: 16px; }
+.ec-tpl .meta span { font-size: 14px; color: var(--muted); }
+.ec-tpl + .ec-fine + .ec-btn { margin-top: 24px; }
+@media (min-width: 960px) {
+    .ec-tpl { grid-template-columns: 2fr 1fr; grid-template-rows: repeat(4, auto); gap: 18px 28px; }
+    .ec-tpl li.big { grid-column: 1; grid-row: 1 / span 4; }
+    .ec-tpl li:not(.big) :is(a, .nolink) { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: center; }
+    .ec-tpl li:not(.big) .meta { margin-top: 0; }
+}
+
+/* ───── Malam: harga, tanya jawab, penutup ───── */
+.ec-night { background: linear-gradient(180deg, var(--sky-petang) 0, var(--sky-malam) 160px); color: var(--paper); }
+.ec-night .ec-sec:first-child { padding-top: 96px; }
+@media (min-width: 960px) { .ec-night { background: linear-gradient(180deg, var(--sky-petang) 0, var(--sky-malam) 260px); } .ec-night .ec-sec:first-child { padding-top: 200px; } }
+.ec-night .ec-btn:focus-visible, .ec-night a:focus-visible { outline-color: var(--paper); }
+
+.ec-price .amount h2 { margin-top: 0; font-size: 20px; font-weight: 700; color: var(--muted-n); letter-spacing: 0; }
+.ec-price .big { margin-top: 8px; font-size: clamp(40px, 4.4vw, 60px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
+.ec-price .big small { display: block; margin-top: 6px; font-size: 17px; letter-spacing: 0; font-weight: 600; color: var(--muted-n); }
+.ec-price .amount p:not(.big) { margin-top: 14px; font-size: 16px; color: var(--muted-n); max-width: 42ch; }
+.ec-price .amount .renew { font-size: 16px; }
+.ec-price .amount .ec-btn { margin-top: 26px; }
+.ec-price .plan { margin-top: 44px; }
+.ec-price .plan h3 { font-size: 18px; letter-spacing: -0.01em; font-weight: 700; margin-bottom: 20px; }
+.ec-price .plan h3 + .ec-needs { margin-bottom: 0; }
+.ec-price .plan .ec-weeks + h3 { margin-top: 36px; }
+@media (min-width: 960px) { .ec-price .ec-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; } .ec-price .plan { margin-top: 0; padding-top: 40px; } }
+
+.ec-weeks { position: relative; padding-left: 34px; }
+.ec-weeks .rail { position: absolute; left: 8px; top: 8px; bottom: 30px; width: 2px; background: var(--line-n); }
+.ec-weeks .fill { position: absolute; inset: 0; background: linear-gradient(180deg, #5b6cff, #a77bff); transform-origin: 50% 0; }
+.ec-weeks li { position: relative; padding-bottom: 24px; }
+.ec-weeks li::before { content: ""; position: absolute; left: -32px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--sky-malam); border: 2px solid #7f8cff; }
+.ec-weeks small { display: block; font-size: 14px; font-weight: 700; color: var(--muted-n); }
+.ec-weeks b { display: block; font-size: 18px; margin-top: 2px; }
+.ec-weeks p { font-size: 16px; color: var(--muted-n); }
+/* Yang perlu Anda siapkan: daftar bernomor, satu baris per hal */
+.ec-needs { display: grid; gap: 12px; counter-reset: need; }
+.ec-needs li { counter-increment: need; display: flex; align-items: center; gap: 12px; font-size: 16px; }
+.ec-needs li::before { content: counter(need); flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); border: 1px solid var(--line-n); font-size: 14px; font-weight: 700; color: #fff; }
+
+.ec-faq-wrap { display: grid; gap: 28px; }
+@media (min-width: 960px) { .ec-faq-wrap { grid-template-columns: 1fr 1.7fr; gap: 64px; } }
+.ec-faq details { border-bottom: 1px solid var(--line-n); }
+.ec-faq details:first-child { border-top: 1px solid var(--line-n); }
+.ec-faq summary { list-style: none; cursor: pointer; position: relative; padding: 20px 44px 20px 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.ec-faq summary::-webkit-details-marker { display: none; }
+.ec-faq summary:hover { color: #fff; }
+.ec-faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-size: 28px; font-weight: 400; line-height: 1; transition: transform 0.25s; color: var(--muted-n); }
+.ec-faq details[open] summary::after { transform: rotate(45deg); }
+.ec-faq p { padding: 0 44px 22px 0; font-size: 16px; color: var(--muted-n); }
+
+/* Penutup sebagai kotak CTA (gaya banner halaman produk Mekari), tetap di dalam bagian navy. */
+.ec-close .card { background: linear-gradient(120deg, #1b2470, #3b2a9a 60%, #5a2bc4); border-radius: 16px; padding: 32px 24px; }
+.ec-close h2 { max-width: 20ch; }
+@media (min-width: 960px) { .ec-close .card { padding: 48px 56px; } }
+.ec-close p.lead { margin-top: 12px; font-size: 17px; color: #d5d8f0; }
+.ec-close .contact { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.ec-close .contact span { display: grid; gap: 2px; }
+.ec-close .contact small { font-size: 14px; color: var(--muted-n); }
+.ec-close .contact b { font-size: 20px; }
+.ec-close .contact a:not(.ec-btn) { font-size: 16px; }
+
+/* ───── Bar bawah HP ───── */
+.ec-sticky {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--sky-malam); color: var(--paper);
+    transition: transform 0.3s;
+}
+.ec-sticky b { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--paper); }
+.ec-sticky .ec-btn { flex: none; padding: 0 12px; }
+.ec-sticky { gap: 10px; }
+/* Ruang untuk sticky bar hanya di HP; di desktop halaman berakhir tepat di marquee. */
+/* Marquee menempel langsung ke sticky bar: ruang di bawahnya navy (warna bar), bukan warna latar halaman. */
+.ec-end { background: var(--sky-malam); }
+@media (max-width: 959px) { .ec-end { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); } }
+.ec-sticky.hide { transform: translateY(110%); }
+@media (min-width: 960px) { .ec-sticky { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .ec *, .ec *::before, .ec *::after { transition: none !important; }
+}
+
+/* Marquee: tanda berbentuk persegi, jadi ukurannya disamakan dengan tinggi huruf. */
+.ec .marquee.marquee .mq-item svg.mq-ec { width: 30px; height: 30px; }
+@media (min-width: 720px) { .ec .marquee.marquee .mq-item svg.mq-ec { width: 44px; height: 44px; } }
+/* Header HP: tombol cukup ikon WhatsApp + "Chat" supaya tidak mepet dengan nama.
+   Kata "WhatsApp" disembunyikan secara visual saja; pembaca layar tetap membaca "Chat WhatsApp". */
+@media (max-width: 959px) {
+    .ec-top .wa-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

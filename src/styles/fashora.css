@@ -1,0 +1,21 @@
+/* Fashora: tambahan kecil di atas landing.css (semua kelas dasar .ec-* dipakai ulang).
+   Hanya yang khusus halaman ini: kartu website di hero dan dua harga berdampingan. */
+
+/* Hero: kartu kecil "Website toko" menumpuk di sudut bingkai kasir */
+.ef-card {
+    position: absolute; left: -12px; bottom: -28px; width: 46%;
+    background: #fff; border-radius: 12px; padding: 8px; border: 1px solid var(--line);
+    box-shadow: 0 24px 48px -24px rgba(20, 24, 49, 0.5);
+}
+.ef-card img { border-radius: 6px; }
+.ef-card small { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+@media (max-width: 599px) { .ef-card { position: static; width: 70%; margin: -32px 0 0 auto; } }
+@media (min-width: 960px) { .ef-card { left: -40px; } }
+
+/* Harga: dua produk */
+.ef-prices { display: grid; gap: 14px; margin-top: 16px; }
+.ef-prices > div { border: 1px solid var(--line-n); border-radius: 12px; padding: 18px 20px; }
+.ef-prices h3 { font-size: 16px; font-weight: 600; color: var(--muted-n); }
+.ec-price .ef-prices .big { margin-top: 4px; font-size: clamp(30px, 3vw, 40px); }
+.ec-price .ef-prices .big small { display: inline; margin: 0 0 0 8px; font-size: 15px; }
+.ec-price .ef-prices p:not(.big) { margin-top: 6px; font-size: 15px; color: var(--muted-n); }

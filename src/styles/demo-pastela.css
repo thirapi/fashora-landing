@@ -1,0 +1,471 @@
+/* Demo template "Pastela" (label fiktif dari Bandung), bahasa gaya berawal dari template Framer. Semua selektor di bawah .cl.
+   Breakpoint mengikuti Framer: desktop ≥1200, tablet 810–1199, ponsel <810. */
+
+.cl {
+    --ink: #22192e;
+    --muted: #5e5470;
+    --cream: #fbf6f1;
+    --pink: #b8336f;
+    --rose: #f8bbd4;
+    --lilac: #d8c6f6;
+    --butter: #fbe7a1;
+    --sky: #c2ddf7;
+    --mint: #c3ebd7;
+    --peach: #ffd3ba;
+    --display: var(--cl-display), "Bricolage Grotesque", sans-serif;
+    --body: var(--cl-body), "DM Sans", sans-serif;
+    /* Bayangan "empuk" khas situs acuan: bayangan luar + sorot dalam atas + gelap dalam bawah. */
+    --puff: 0 -8px 16px 0 rgba(34, 25, 46, 0.06) inset, 0 6px 12px 0 rgba(255, 255, 255, 0.75) inset;
+    --spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+    font-family: var(--body);
+    color: var(--ink);
+    background: var(--cream);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: "opsz" 14;
+    overflow-x: clip;
+}
+.cl *, .cl *::before, .cl *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.cl img { display: block; max-width: 100%; }
+.cl ul { list-style: none; }
+.cl a { color: inherit; text-decoration: none; }
+.cl button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+.cl svg { flex-shrink: 0; display: block; }
+.cl h1, .cl h2 { font-family: var(--display); font-weight: 800; color: var(--ink); }
+.cl :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.cl ::selection { background: var(--lilac); }
+
+/* ---------- Atom ---------- */
+.cl-logo { display: inline-flex; align-items: center; min-height: 36px; font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1; letter-spacing: -0.04em; }
+
+.cl .cl-btn {
+    display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
+    height: 54px; padding: 0 28px; border-radius: 100px;
+    font-size: 16px; font-weight: 600; line-height: 1; white-space: nowrap;
+    transition: background-color 0.3s cubic-bezier(0.44, 0, 0.56, 1), box-shadow 0.3s cubic-bezier(0.44, 0, 0.56, 1);
+}
+.cl-btn svg { width: 18px; height: 18px; }
+.cl .cl-btn.primary {
+    background: var(--ink); color: var(--cream);
+    box-shadow: 0 12px 24px 0 rgba(34, 25, 46, 0.22), 0 -4px 8px 0 rgba(0, 0, 0, 0.25) inset, 0 3px 6px 0 rgba(255, 255, 255, 0.18) inset;
+}
+.cl .cl-btn.primary:hover {
+    background: #3a2c4a;
+    box-shadow: 0 18px 30px 0 rgba(34, 25, 46, 0.28), 0 -4px 8px 0 rgba(0, 0, 0, 0.25) inset, 0 3px 6px 0 rgba(255, 255, 255, 0.18) inset;
+}
+.cl .cl-btn.secondary {
+    background: #fff; color: var(--ink);
+    box-shadow: 0 12px 24px 0 rgba(34, 25, 46, 0.1), 0 -4px 8px 0 rgba(34, 25, 46, 0.06) inset, 0 3px 6px 0 rgba(255, 255, 255, 0.9) inset;
+}
+.cl .cl-btn.secondary:hover { background: var(--cream); }
+
+.cl-round {
+    position: relative; display: inline-grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 100px; color: var(--ink);
+}
+.cl-round svg { width: 22px; height: 22px; }
+.cl .cl-round.soft { background: var(--cream); box-shadow: 0 -3px 6px 0 rgba(34, 25, 46, 0.08) inset, 0 3px 5px 0 rgba(255, 255, 255, 0.7) inset; }
+.cl .cl-round.lilac { background: var(--lilac); box-shadow: 0 -3px 6px 0 rgba(34, 25, 46, 0.08) inset, 0 3px 5px 0 rgba(255, 255, 255, 0.7) inset; }
+.cl .cl-round.dark { background: var(--ink); color: #fff; box-shadow: 0 -3px 6px 0 rgba(0, 0, 0, 0.25) inset, 0 3px 5px 0 rgba(255, 255, 255, 0.18) inset; }
+.cl-round .badge {
+    position: absolute; top: -5px; right: -5px; display: grid; place-items: center;
+    width: 20px; height: 20px; border-radius: 100px; border: 2px solid #fff;
+    background: var(--pink); color: #fff; font-size: 11px; font-weight: 700; line-height: 1;
+}
+
+
+/* ---------- Header: bar putih lengket di atas ---------- */
+.cl-top { position: sticky; top: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; padding: 16px 40px 24px; background: var(--cream); }
+.cl-top .bar {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; max-width: 1360px; height: 68px; padding: 0 10px 0 28px;
+    background: #fff; border-radius: 32px;
+    box-shadow: 0 10px 22px 0 rgba(34, 25, 46, 0.07), 0 -5px 12px 0 rgba(34, 25, 46, 0.05) inset, 0 4px 8px 0 rgba(255, 255, 255, 0.9) inset;
+}
+.cl-top .links { display: flex; gap: 36px; }
+.cl-top .links a { font-size: 16px; font-weight: 600; line-height: 1; transition: color 0.2s; }
+.cl-top .links a:hover { color: var(--pink); }
+.cl-top .icons { display: flex; gap: 8px; }
+.cl-top .menu, .cl-top .drawer { display: none; }
+.cl-top .menu .close { display: none; }
+
+/* ---------- Hero ---------- */
+.cl-hero { padding: 8px 40px 0; display: flex; justify-content: center; }
+.cl-hero .card {
+    position: relative; overflow: clip;
+    display: flex; align-items: center; gap: 48px;
+    width: 100%; max-width: 1360px; padding: 72px 72px 72px 80px; border-radius: 56px;
+    background: #fbe7a1;
+    box-shadow: 0 18px 40px rgba(34, 25, 46, 0.08);
+}
+.cl-hero .copy { position: relative; flex: 1 1 0; min-width: 0; max-width: 580px; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.cl-hero h1 { font-size: 96px; line-height: 0.95; letter-spacing: -0.03em; }
+.cl-hero .lead { max-width: 500px; font-size: 20px; line-height: 1.55; }
+.cl-hero .btns { display: flex; gap: 12px; }
+.cl-hero .trust { display: flex; gap: 22px; white-space: nowrap; }
+.cl-hero .trust li { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.5; }
+.cl-hero .trust svg { width: 20px; height: 20px; }
+
+/* Dua kartu "bantal" berfoto + kartu harga: miring, tegak & membesar sedikit saat hover. */
+.cl-hero .stage { position: relative; flex: 1 1 0; max-width: 560px; height: 540px; }
+.cl-hero .pillow {
+    position: absolute; display: block; padding: 14px; border-radius: 44px; background: var(--bg);
+    box-shadow: 0 24px 48px 0 rgba(34, 25, 46, 0.14), 0 -10px 20px 0 rgba(34, 25, 46, 0.07) inset, 0 8px 16px 0 rgba(255, 255, 255, 0.75) inset;
+    rotate: var(--rot);
+    transition: rotate 0.35s var(--spring), scale 0.35s var(--spring);
+}
+.cl-hero .pillow:hover { rotate: 0deg; scale: 1.02; }
+.cl-hero .pillow .photo { position: relative; display: block; width: 100%; height: 100%; overflow: clip; border-radius: 32px; background: #f4eee8; }
+.cl-hero .pillow img { object-fit: cover; }
+.cl-hero .pillow.main { --bg: var(--rose); --rot: -3deg; right: 36px; top: 0; width: 350px; height: 440px; }
+.cl-hero .pillow.main img { object-position: 50% 30%; }
+.cl-hero .pillow.side { --bg: var(--sky); --rot: 6deg; left: 0; bottom: 24px; width: 220px; height: 250px; padding: 12px; border-radius: 36px; }
+.cl-hero .pillow.side .photo { border-radius: 26px; }
+.cl-hero .tag {
+    position: absolute; right: 0; bottom: 0; z-index: 2; rotate: -2deg;
+    display: flex; flex-direction: column; gap: 2px; width: 220px; padding: 20px 22px 22px; border-radius: 28px; background: #fff;
+    box-shadow: 0 18px 36px 0 rgba(34, 25, 46, 0.14), var(--puff);
+}
+.cl-hero .tag .name { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -0.01em; }
+.cl-hero .tag .price { font-size: 17px; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.cl-hero .tag .meta { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.cl-hero .tag .dots { display: flex; gap: 6px; margin-top: 10px; }
+.cl-hero .tag .dots li {
+    width: 22px; height: 22px; border-radius: 100px; background: var(--bg);
+    box-shadow: 0 -2px 4px 0 rgba(34, 25, 46, 0.12) inset, 0 2px 3px 0 rgba(255, 255, 255, 0.8) inset;
+}
+.cl .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Bagian umum ---------- */
+.cl-sec { padding: 120px 40px 0; display: flex; justify-content: center; }
+.cl-sec > .wrap { width: 100%; max-width: 1280px; display: flex; flex-direction: column; gap: 48px; }
+.cl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.cl-titles { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.cl-titles h2 { max-width: 760px; font-size: 64px; line-height: 1; letter-spacing: -0.02em; }
+
+/* ---------- Kartu produk ---------- */
+.cl-products { display: grid; gap: 40px 24px; }
+.cl-products.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cl-products.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cl-item { display: flex; flex-direction: column; min-width: 0; }
+.cl-item .media {
+    position: relative; overflow: clip; aspect-ratio: 4 / 5; border-radius: 32px;
+    background: #f0e9e2;
+    box-shadow: 0 10px 24px rgba(34, 25, 46, 0.06);
+    transition: transform 0.35s var(--spring), box-shadow 0.35s var(--spring);
+}
+.cl-item .media img { object-fit: cover; }
+.cl-item .media .alt { opacity: 0; transition: opacity 0.3s cubic-bezier(0.44, 0, 0.56, 1); }
+.cl-item:hover .media { box-shadow: 0 16px 32px rgba(34, 25, 46, 0.1); }
+.cl-item:hover .media .alt { opacity: 1; }
+.cl .cl-item .media:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(34, 25, 46, 0.1); }
+.cl-item .hit { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.cl-item .fav {
+    position: absolute; top: 14px; right: 14px; z-index: 2; display: grid; place-items: center;
+    width: 40px; height: 40px; border-radius: 100px; background: rgba(255, 255, 255, 0.9); color: var(--ink);
+    box-shadow: 0 6px 14px 0 rgba(34, 25, 46, 0.1), 0 3px 6px 0 rgba(255, 255, 255, 0.9) inset;
+    transition: background-color 0.4s var(--spring), color 0.4s var(--spring);
+}
+.cl-item .fav svg { width: 20px; height: 20px; }
+.cl-item .fav[aria-pressed="true"] { background: var(--rose); color: var(--pink); }
+.cl-item .fav[aria-pressed="true"] path { fill: currentColor; }
+.cl-item .info { display: flex; flex-direction: column; gap: 6px; padding: 0 6px; margin-top: 18px; }
+.cl-item .info .type { margin-top: -2px; }
+.cl-item h3 { font-size: 17px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: clip; }
+.cl-item .type { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.cl-item .price { font-size: 17px; font-weight: 600; line-height: 1.2; }
+
+/* ---------- Panduan ukuran: dua kartu bantal berisi tabel ---------- */
+.cl-sizes > .wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; gap: 56px; }
+.cl-sizes .intro { position: sticky; top: 132px; display: flex; flex-direction: column; gap: 18px; }
+.cl-sizes h2 { font-size: 64px; line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+.cl-sizes .intro p { max-width: 420px; font-size: 18px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.cl-sizes .intro .model { color: var(--ink); font-weight: 600; }
+.cl-sizes .tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.cl-sizes .size-card {
+    display: flex; flex-direction: column; gap: 10px; padding: 28px 26px 22px; border-radius: 36px; background: var(--bg);
+    box-shadow: 0 20px 40px 0 rgba(34, 25, 46, 0.08), var(--puff);
+}
+.cl-sizes .size-card:nth-child(2) { margin-top: 56px; }
+.cl-sizes h3 { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; }
+.cl-sizes .fit { font-size: 15px; line-height: 1.5; }
+.cl-sizes table { width: 100%; margin-top: 8px; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.cl-sizes th, .cl-sizes td { padding: 10px 12px; text-align: left; font-size: 16px; line-height: 1.3; }
+.cl-sizes thead th { font-size: 14px; font-weight: 600; color: var(--muted); padding-block: 4px 8px; }
+.cl-sizes tbody th { font-weight: 700; }
+.cl-sizes tbody tr:nth-child(odd) > * { background: rgba(255, 255, 255, 0.55); }
+.cl-sizes tbody tr > :first-child { border-radius: 14px 0 0 14px; }
+.cl-sizes tbody tr > :last-child { border-radius: 0 14px 14px 0; }
+
+/* ---------- Kenapa Pastela ---------- */
+.cl-why-list { display: flex; flex-direction: column; }
+.cl-why-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: baseline;
+    gap: 24px 48px;
+    padding: 28px 0;
+    border-top: 1px solid rgba(34, 25, 46, 0.1);
+}
+.cl-why-list h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+.cl-why-list .swatch {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 100px;
+    background: var(--bg);
+    box-shadow: 0 0 0 1px rgba(34, 25, 46, 0.12) inset;
+}
+.cl-why-list p { font-size: 17px; line-height: 1.6; color: var(--muted); }
+
+/* ---------- Ulasan ---------- */
+.cl-reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.cl-reviews .review {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 32px; border-radius: 36px; background: #fff;
+    box-shadow: 0 20px 40px 0 rgba(34, 25, 46, 0.07), var(--puff);
+}
+.cl-reviews .top { display: flex; flex-direction: column; gap: 18px; }
+.cl-reviews .stars { display: flex; gap: 3px; color: var(--pink); }
+.cl-reviews .stars svg { width: 18px; height: 18px; }
+.cl-reviews blockquote { font-size: 20px; line-height: 1.55; }
+.cl-reviews figcaption { display: flex; flex-direction: column; gap: 2px; padding-top: 24px; }
+.cl-reviews strong { font-size: 16px; font-weight: 700; line-height: 1.4; }
+.cl-reviews figcaption span { font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+/* ---------- Newsletter ---------- */
+.cl-news .card {
+    position: relative; overflow: clip;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+    padding: 80px 48px; border-radius: 56px; text-align: center;
+    background: #e9dff8;
+    box-shadow: 0 18px 40px rgba(34, 25, 46, 0.07);
+}
+.cl-news h2 { position: relative; max-width: 640px; font-size: 64px; line-height: 1; letter-spacing: -0.02em; }
+.cl-news .text { position: relative; max-width: 520px; font-size: 20px; line-height: 1.55; }
+.cl-news .form {
+    position: relative; display: flex; align-items: center; gap: 8px;
+    width: 100%; max-width: 480px; padding: 8px; border-radius: 100px; background: #fff;
+    box-shadow: 0 14px 28px 0 rgba(34, 25, 46, 0.1), 0 -3px 6px 0 rgba(34, 25, 46, 0.05) inset;
+}
+.cl-news input {
+    flex: 1; min-width: 0; height: 56px; padding: 0 18px; border: 0; border-radius: 100px; outline: 0;
+    background: transparent; font: 400 16px/1 var(--body); color: var(--ink);
+}
+.cl-news input::placeholder { color: #8c8299; opacity: 1; }
+.cl-news input { box-shadow: 0 0 0 1px rgba(136, 136, 136, 0.1) inset; }
+.cl-news input:focus-visible { box-shadow: 0 0 0 2px var(--lilac) inset; }
+.cl-news .cl-btn { height: 56px; padding: 0 26px; gap: 8px; }
+.cl-news .note { position: relative; font-size: 14px; line-height: 1.5; }
+
+/* ---------- Footer ---------- */
+.cl-footer { padding: 24px 40px 40px; display: flex; justify-content: center; }
+.cl-footer .card {
+    overflow: clip; display: flex; flex-direction: column; gap: 48px;
+    width: 100%; max-width: 1360px; padding: 64px 56px 0; border-radius: 40px; background: var(--ink); color: #d9cfe3;
+    box-shadow: 0 6px 14px 0 rgba(255, 255, 255, 0.08) inset, 0 20px 40px 0 rgba(34, 25, 46, 0.15);
+}
+.cl-footer .top { display: flex; gap: 64px; }
+.cl-footer .brand { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.cl-footer .cl-logo { font-size: 36px; color: var(--cream); }
+.cl-footer .brand p { max-width: 340px; font-size: 17px; line-height: 1.6; }
+.cl-footer .socials { display: flex; gap: 10px; }
+.cl-footer .socials a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 100px; background: rgba(255, 255, 255, 0.08); color: var(--cream); transition: background-color 0.2s; }
+.cl-footer .socials a:hover { background: rgba(255, 255, 255, 0.16); }
+.cl-footer .socials svg { width: 20px; height: 20px; }
+.cl-footer .cols { display: flex; gap: 56px; }
+.cl-footer nav { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 160px; }
+.cl-footer .col-title { margin-bottom: 6px; font-family: var(--body); font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--butter); }
+.cl-footer nav a { display: flex; align-items: center; min-height: 34px; font-size: 17px; line-height: 1.3; transition: color 0.2s; }
+.cl-footer nav a:hover { color: #fff; }
+.cl-footer hr { border: 0; height: 1px; background: rgba(255, 255, 255, 0.12); }
+.cl-footer .bottom { display: flex; align-items: center; justify-content: space-between; color: #bfb3cc; font-size: 14px; line-height: 1.5; }
+.cl-footer .bottom button { min-height: 32px; font-size: 14px; line-height: 1; color: inherit; }
+.cl-footer .wordmark { display: block; width: 100%; height: auto; overflow: visible; }
+.cl-footer .wordmark foreignObject { overflow: visible; }
+.cl-footer .wordmark p {
+    font-family: var(--display); font-weight: 800; font-size: 164.75px; line-height: 1; letter-spacing: -0.05em;
+    text-align: left; color: var(--lilac); white-space: pre; text-rendering: geometricPrecision;
+}
+
+/* ---------- Gerak (hanya bila diizinkan) ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .cl *, .cl *::before, .cl *::after { transition: none !important; }
+}
+
+/* Animasi masuk judul hero: sudah tersembunyi sejak HTML pertama (tanpa kilatan), GSAP mengambil alih
+   dengan menambah .js-motion; bila JS gagal, cl-safe memunculkannya setelah 3 detik. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .cl:not(.js-motion) [data-appear] { opacity: 0.001; transform: translateY(24px); animation: cl-safe 0s 3s forwards; }
+}
+@keyframes cl-safe { to { opacity: 1; transform: none; } }
+
+/* Baris geser horizontal (tablet/ponsel) tanpa scrollbar, seperti Framer. Aktif lewat media query di bawah. */
+.cl-products, .cl-reviews { scrollbar-width: none; overscroll-behavior-x: contain; }
+.cl-products::-webkit-scrollbar, .cl-reviews::-webkit-scrollbar { display: none; }
+
+/* ================= Desktop kecil 1200–1439 ================= */
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+    .cl-hero { padding-inline: 32px; }
+    .cl-hero .card { gap: 32px; padding: 56px 48px 56px 64px; }
+    .cl-hero .copy { max-width: 536px; }
+    .cl-hero h1 { font-size: 88px; }
+    .cl-hero .stage { max-width: 520px; height: 500px; }
+    .cl-hero .pillow.main { right: 28px; width: 320px; height: 410px; }
+    .cl-hero .pillow.side { width: 200px; height: 228px; }
+    .cl-sizes h2 { font-size: 56px; }
+    .cl-sec { padding: 100px 32px 0; }
+    .cl-footer { padding: 24px 32px 32px; }
+    .cl-footer .card { padding: 56px 48px 0; }
+}
+
+/* ================= Tablet 810–1199 ================= */
+@media (max-width: 1199.98px) {
+    .cl-top { padding: 12px 16px 24px; }
+    .cl-top .bar { max-width: none; padding: 0 10px 0 20px; }
+    .cl-logo { font-size: 24px; }
+    .cl-top .links, .cl-top .account { display: none; }
+    .cl-top .menu { display: inline-grid; }
+    .cl-top.open .menu .open { display: none; }
+    .cl-top.open .menu .close { display: block; }
+    .cl-top.open .drawer { display: flex; animation: cl-drop 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .cl-top .drawer {
+        flex-direction: column; gap: 2px; width: 100%; margin-top: 12px; padding: 10px; border-radius: 28px; background: #fff;
+        box-shadow: 0 14px 32px 0 rgba(34, 25, 46, 0.08), 0 -5px 12px 0 rgba(34, 25, 46, 0.05) inset, 0 4px 8px 0 rgba(255, 255, 255, 0.9) inset;
+    }
+    .cl-top .drawer a {
+        display: flex; align-items: center; height: 54px; padding: 0 16px; border-radius: 18px;
+        font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.2; transition: background-color 0.2s;
+    }
+    .cl-top .drawer a:hover { background: var(--cream); }
+
+    .cl-hero { padding: 8px 24px 0; }
+    .cl-hero .card { flex-direction: column; align-items: flex-start; gap: 40px; padding: 56px 40px 40px; border-radius: 48px; }
+    .cl-hero .copy { flex: none; width: 100%; max-width: none; }
+    .cl-hero h1 { font-size: 84px; }
+    .cl-hero .lead { font-size: 19px; }
+    .cl-hero .stage { flex: none; width: 100%; max-width: 600px; height: 500px; align-self: center; }
+    .cl-hero .pillow.main { right: 60px; width: 330px; height: 420px; }
+
+    .cl-sizes > .wrap { grid-template-columns: 1fr; gap: 36px; }
+    .cl-sizes .intro { position: static; }
+    .cl-sizes h2 { font-size: 56px; }
+    .cl-sizes .intro p { max-width: 560px; }
+
+    .cl-sec { padding: 88px 24px 0; }
+    .cl-sec > .wrap { gap: 36px; }
+    .cl-titles h2, .cl-news h2 { font-size: 56px; }
+    .cl-products.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .cl-why-list h3 { font-size: 24px; }
+
+    #reviews { padding-inline: 0; }
+    #reviews .cl-head { padding: 0 24px; }
+    .cl-reviews { display: flex; align-items: flex-start; gap: 16px; padding: 16px 24px 48px; overflow-x: auto; }
+    .cl-reviews .review { flex: 0 0 320px; }
+    .cl-reviews blockquote { font-size: 19px; }
+
+    .cl-news .text { font-size: 19px; }
+
+    .cl-footer { padding: 16px 24px 24px; }
+    .cl-footer .card { padding: 48px 40px 0; }
+    .cl-footer .top { flex-direction: column; gap: 40px; }
+    .cl-footer .cols { gap: 48px; }
+}
+@keyframes cl-drop { from { opacity: 0; transform: translateY(-8px); } }
+
+/* ================= Ponsel <810 ================= */
+@media (max-width: 809.98px) {
+    .cl-top .drawer a { height: 52px; font-size: 20px; }
+
+    .cl-hero { padding: 4px 12px 0; }
+    .cl-hero .card { gap: 32px; padding: 40px 22px 28px; border-radius: 40px; }
+    .cl-hero .copy { gap: 22px; }
+    .cl-hero h1 { font-size: 64px; }
+    .cl-hero .lead { font-size: 18px; }
+    .cl-hero .btns { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .cl-hero .trust { flex-wrap: wrap; gap: 10px 16px; }
+    /* Ponsel: foto kaus besar di kanan, foto jeans kecil menumpuk di kiri bawah, kartu harga di kanan bawah. */
+    .cl-hero .stage { height: auto; aspect-ratio: 1 / 1.22; max-width: 420px; }
+    .cl-hero .pillow { padding: 10px; border-radius: 32px; }
+    .cl-hero .pillow .photo { border-radius: 24px; }
+    .cl-hero .pillow.main { right: 4%; top: 0; width: 72%; height: 74%; }
+    .cl-hero .pillow.side { left: 0; bottom: 14%; width: 44%; height: 36%; padding: 8px; border-radius: 26px; }
+    .cl-hero .pillow.side .photo { border-radius: 19px; }
+    .cl-hero .tag { width: 54%; max-width: 210px; padding: 14px 16px 16px; border-radius: 24px; }
+    .cl-hero .tag .name { font-size: 18px; }
+    .cl-hero .tag .price { font-size: 15px; }
+    .cl-hero .tag .meta { font-size: 13px; }
+    .cl-hero .tag .dots { gap: 5px; margin-top: 8px; }
+    .cl-hero .tag .dots li { width: 18px; height: 18px; }
+
+    .cl-sizes { padding-inline: 16px; }
+    .cl-sizes > .wrap { gap: 28px; }
+    .cl-sizes h2 { font-size: 44px; }
+    .cl-sizes .intro p { font-size: 17px; }
+    .cl-sizes .tables { grid-template-columns: 1fr; gap: 16px; }
+    .cl-sizes .size-card:nth-child(2) { margin-top: 0; }
+    .cl-sizes .size-card { padding: 24px 18px 18px; border-radius: 32px; }
+    .cl-sizes h3 { font-size: 24px; }
+
+    .cl-sec { padding: 72px 0 0; }
+    .cl-sec > .wrap { gap: 28px; }
+    .cl-head { flex-direction: column; align-items: flex-start; gap: 18px; padding: 0 16px; }
+    #reviews .cl-head { padding: 0 16px; }
+    .cl-titles h2, .cl-news h2 { font-size: 44px; }
+
+    .cl-products, .cl-products.c3, .cl-products.c4 { display: flex; gap: 14px; padding: 16px 16px 48px; overflow-x: auto; }
+    .cl-products .cl-item { flex: 0 0 250px; }
+
+    .cl-why-list { padding: 0 16px; }
+    .cl-why-list li { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
+    .cl-why-list h3 { font-size: 22px; }
+    .cl-why-list p { font-size: 16px; }
+
+    .cl-reviews { gap: 14px; padding: 16px 16px 48px; }
+    .cl-reviews .review { flex: 0 0 290px; padding: 26px; border-radius: 32px; }
+    .cl-reviews blockquote { font-size: 18px; }
+
+    .cl-news { padding: 72px 12px 0; }
+    .cl-news .card { gap: 18px; padding: 52px 20px; border-radius: 40px; }
+    .cl-news .text { font-size: 18px; }
+    .cl-news .form { padding: 6px; }
+
+    .cl-footer { padding: 12px 12px 32px; }
+    .cl-footer .card { gap: 36px; padding: 40px 24px 0; border-radius: 32px; }
+    .cl-footer .top { gap: 36px; }
+    .cl-footer .cl-logo { font-size: 30px; }
+    .cl-footer .brand p { font-size: 16px; }
+    .cl-footer .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; width: 100%; }
+    .cl-footer nav { width: auto; }
+    .cl-footer nav a { font-size: 16px; }
+    .cl-footer .bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+
+/* Perataan baris teks sama dengan Framer (text-wrap balance/pretty per elemen). */
+.cl-hero h1, .cl-titles h2, .cl-news .text, .cl-footer .brand p { text-wrap: balance; }
+.cl-hero .lead { text-wrap: pretty; }
+
+/* ================= Ponsel kecil <390 ================= */
+@media (max-width: 389.98px) {
+    .cl-top .drawer a { font-size: 18px; }
+    .cl-hero h1 { font-size: 48px; }
+    .cl-products .cl-item { flex-basis: 220px; }
+    .cl-hero .lead, .cl-reviews blockquote, .cl-news .text { font-size: 17px; }
+    .cl .cl-btn { font-size: 15px; }
+    .cl-sizes h2 { font-size: 36px; }
+    .cl-sizes th, .cl-sizes td { padding: 9px 10px; font-size: 15px; }
+    .cl-titles h2, .cl-news h2 { font-size: 36px; }
+    .cl-why-list h3 { font-size: 20px; }
+    .cl-reviews .review { flex-basis: 260px; }
+}

@@ -1,0 +1,476 @@
+/* Halaman /v2: alur & gaya dari Framer "Velo Store", identitas Fashora. Semua selektor di bawah .vl.
+   Warna: biru Fashora (#2F4BFF dari logo) di atas putih, panel abu-kebiruan, aksen lavender. */
+
+.vl {
+    --ink: #141831;
+    --muted: #5a6080;
+    --faint: #9aa0bd;
+    --line: #e3e6f2;
+    --cream: #f4f5fb;
+    --pink: #e9e9fd;
+    --brand: #2f4bff;
+    --brand-deep: #1f33c9;
+    --brand-ink: #fff;
+    --bubble: #eef0f8;
+    --bubble-chat: #e9ebf3;
+    --tail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath d='M14 0v18H1.5C.6 18 .1 17 .8 16.3 4.6 12.6 6 8.4 6 0z'/%3E%3C/svg%3E");
+    --green: #12a150;
+    --red: #e5484d;
+    --amber: #e2a33c;
+    --r-lg: 32px;
+    --r-md: 24px;
+    --wrap: 1120px;
+    --display: var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    font-optical-sizing: auto;
+    /* Alternatif glyph Inter yang dipakai Framer: a/l/t/1 lebih "display", 3 rata atas, dsb. */
+    font-feature-settings: "cv03", "cv04", "cv09", "cv11";
+    overflow-x: clip;
+}
+.vl *, .vl *::before, .vl *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.vl img { display: block; max-width: 100%; height: auto; }
+.vl ul, .vl ol { list-style: none; }
+.vl a { color: inherit; text-decoration: none; }
+.vl button { font: inherit; border: 0; cursor: pointer; }
+.vl svg { flex-shrink: 0; }
+/* Judul ala Framer: Inter Display 500, spasi huruf -4%, baris rapat. */
+.vl h1, .vl h2, .vl h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.04em; line-height: 1.05; text-wrap: balance; }
+.vl :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+
+.vl-wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+.vl-sec { padding-block: 120px; }
+
+/* Logo: gantungan baju + kata Fashora */
+.vl .vl-logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 650; font-size: 20px; letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
+.vl .vl-logo img { width: 28px; height: 28px; }
+.vl .vl-logo.big { font-size: 30px; gap: 12px; }
+.vl .vl-logo.big img { width: 40px; height: 40px; }
+
+/* Tombol */
+.vl .vl-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 48px; padding: 0 22px; border-radius: 999px;
+    background: var(--brand); color: var(--brand-ink); border: 1px solid var(--brand);
+    font-size: 14px; font-weight: 500; white-space: nowrap;
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), background-color .2s, color .2s;
+}
+.vl-btn svg { width: 20px; height: 20px; }
+.vl-btn:hover { transform: translateY(-2px); background-color: var(--brand-deep); }
+.vl-btn:active { transform: scale(.97); }
+.vl-btn.sm { height: 36px; padding: 0 18px; }
+.vl .vl-btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.vl .vl-btn.ghost:hover { background: var(--ink); color: #fff; }
+.vl .vl-btn.light { background: #fff; color: var(--ink); border-color: #fff; }
+.vl .vl-btn.light:hover { background: var(--cream); }
+.vl-btn.block { display: flex; width: 100%; }
+.vl-stores { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+/* ---------- Header: lebar penuh → pil melayang ---------- */
+.vl-top { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; justify-content: center; pointer-events: none; padding-top: 0; transition: padding .5s cubic-bezier(.2,.8,.2,1); }
+.vl-top .bar {
+    pointer-events: auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    width: min(var(--wrap), 100% - 40px); height: 56px; padding: 0;
+    border: 1px solid transparent; border-radius: 999px; background: transparent;
+    transition: width .5s cubic-bezier(.2,.8,.2,1), padding .5s cubic-bezier(.2,.8,.2,1), background-color .3s, border-color .3s, box-shadow .3s;
+}
+.vl-top nav { display: flex; gap: 28px; font-size: 13px; font-weight: 500; letter-spacing: -0.01em; }
+.vl-top nav a { transition: color .2s; }
+.vl-top nav a:hover { color: var(--brand); }
+.vl-top .vl-btn { justify-self: end; }
+.vl-top.pill { padding-top: 10px; }
+.vl-top.pill .bar { width: min(780px, 100% - 24px); padding: 0 5px 0 20px; background: #fff; border-color: var(--line); box-shadow: 0 8px 30px rgba(20,24,49,.06); height: 48px; }
+
+/* ---------- Hero ---------- */
+.vl-hero { position: relative; padding-top: 140px; }
+.vl-hero .copy { position: relative; z-index: 2; text-align: center; display: grid; justify-items: center; }
+
+.vl-hero h1 { font-size: clamp(38px, 4vw + 2px, 60px); max-width: 18ch; line-height: 1.05; }
+.vl-hero h1 .wm { display: inline-block; vertical-align: top; }
+.vl-hero h1 .wm + .wm { margin-left: .24em; }
+.vl-hero h1 .w { display: inline-block; }
+.vl-hero .lead { margin: 24px 0 32px; max-width: 480px; color: var(--muted); font-size: 18px; letter-spacing: -0.02em; }
+.vl-hero .stage { position: relative; width: min(var(--wrap), 100% - 40px); margin: 64px auto 0; padding-bottom: 40px; }
+.vl-hero .objects { position: absolute; inset: 0 0 auto; height: 900px; max-width: 1440px; margin-inline: auto; pointer-events: none; z-index: 0; }
+.vl-hero .objects .obj { position: absolute; translate: -50% 0; }
+.vl-hero .objects .in { display: block; }
+.vl-hero .objects img { width: 100%; filter: drop-shadow(0 14px 18px rgba(0,0,0,.12)); }
+.js-motion .vl-hero .objects img { animation: vl-bob 6s ease-in-out infinite alternate; }
+.js-motion .vl-hero .objects .obj:nth-child(2n) img { animation-duration: 7.5s; animation-delay: -2s; }
+@keyframes vl-bob { to { transform: translateY(-12px) rotate(3deg); } }
+.vl-hero .copy { z-index: 2; }
+
+/* ---------- Perangkat: desktop + ponsel menampilkan toko yang sama ---------- */
+.vl-devices { position: relative; width: min(780px, 100%); margin-inline: auto; padding-bottom: 72px; perspective: 1600px; }
+.vl-devices .vl-desk { width: 84%; }
+.vl-devices .tilt { position: absolute; right: -4%; bottom: 0; width: 300px; zoom: .82; z-index: 1; transform-style: preserve-3d; }
+.vl-devices.hero .tilt { transform: rotateX(14deg) rotateY(-6deg) rotateZ(-4deg); }
+.vl-devices .tilt .vl-phone { box-shadow: 30px 60px 80px rgba(20,24,49,.16), 0 6px 18px rgba(20,24,49,.08); }
+
+.vl-desk { container-type: inline-size; }
+.vl-desk .win { font-size: 1.6cqi; background: #fff; border: 1px solid var(--line); border-radius: 1em; overflow: hidden; box-shadow: 0 40px 80px -20px rgba(20,24,49,.18), 0 4px 14px rgba(20,24,49,.06); }
+.vl-desk .chrome { position: relative; display: flex; gap: .5em; align-items: center; height: 2.6em; padding: 0 1em; background: var(--cream); border-bottom: 1px solid var(--line); }
+.vl-desk .chrome i { width: .75em; height: .75em; border-radius: 50%; background: #d9dcea; }
+.vl-desk .chrome .url { position: absolute; left: 50%; translate: -50% 0; background: #fff; border-radius: 999px; padding: .25em 2.4em; font-size: .8em; color: var(--muted); }
+.vl-desk .site { padding: 0 2em 2em; }
+.vl-desk .nav { display: flex; align-items: center; gap: 2em; height: 4em; }
+.vl-desk .nav b { font-size: 1.35em; font-weight: 650; letter-spacing: -0.01em; }
+.vl-desk .links { display: flex; gap: 1.5em; font-size: .9em; color: var(--muted); margin-right: auto; }
+.vl-desk .links .on { color: var(--ink); font-weight: 600; }
+.vl-desk .acts { display: flex; gap: 1em; }
+.vl-desk .acts svg { width: 1.3em; height: 1.3em; }
+.vl-desk .banner { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 100%; height: 17em; background: #f1ede6; border-radius: .8em; overflow: hidden; }
+.vl-desk .banner .txt { padding: 2.6em 2.4em; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.vl-desk .banner small { font-size: .85em; color: var(--muted); }
+.vl-desk .banner b { font-size: 2.2em; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin-top: .3em; }
+.vl-desk .banner .btn { margin-top: 1.4em; background: var(--ink); color: #fff; border-radius: 999px; padding: .7em 1.3em; font-size: .85em; }
+.vl-desk .banner img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.vl-desk .row { display: flex; justify-content: space-between; align-items: baseline; margin: 1.6em 0 .8em; }
+.vl-desk .row b { font-size: 1.1em; font-weight: 600; }
+.vl-desk .row small { font-size: .8em; color: var(--muted); }
+.vl-desk .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9em; }
+.vl-desk .grid img { width: 100%; aspect-ratio: .85; object-fit: cover; border-radius: .5em; background: #eee; }
+.vl-desk .grid span { display: block; font-size: .85em; margin-top: .5em; }
+.vl-desk .grid b { font-size: .85em; font-weight: 600; }
+
+.vl-hero .chats { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.vl-hero .chats li { position: absolute; top: var(--y); width: 260px; display: grid; }
+.vl-hero .chats li.l { left: -24px; padding-left: 40px; }
+.vl-hero .chats li.r { right: -24px; padding-right: 40px; }
+.vl-hero .chats small { font-size: 11px; font-weight: 600; color: var(--muted); padding-inline: 14px; margin-bottom: 4px; }
+.vl-hero .chats li.r small { text-align: right; }
+/* Gelembung chat bergaya iMessage: abu terang, sudut bulat, dan "ekor" melengkung di sudut bawah ke arah avatar.
+   Ekor = pseudo-element berwarna sama yang dibentuk mask SVG; bayangan memakai drop-shadow agar ikut membungkus ekor. */
+.vl-hero .chats p { position: relative; background: var(--bubble-chat); border-radius: 18px; padding: 9px 14px; font-size: 15px; line-height: 1.35; filter: drop-shadow(0 6px 14px rgba(20,24,49,.08)); }
+.vl-hero .chats p::after { content: ""; position: absolute; bottom: 0; width: 14px; height: 18px; background: inherit; -webkit-mask: var(--tail) no-repeat center / 100% 100%; mask: var(--tail) no-repeat center / 100% 100%; }
+.vl-hero .chats .l p { border-bottom-left-radius: 6px; }
+.vl-hero .chats .r p { border-bottom-right-radius: 6px; }
+.vl-hero .chats .l p::after { left: -6px; }
+.vl-hero .chats .r p::after { right: -6px; transform: scaleX(-1); }
+.vl-hero .chats .av { position: absolute; bottom: -6px; width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(20,24,49,.12); }
+.vl-hero .chats .l .av { left: 0; }
+.vl-hero .chats .r .av { right: 0; }
+
+/* ---------- Ponsel (layar aplikasi HTML) ---------- */
+.vl-phone { aspect-ratio: 9 / 19.2; border-radius: 52px; padding: 9px; background: linear-gradient(145deg, #e8e3da, #b9b2a6 40%, #ece8e1 70%, #a59e92); position: relative; }
+.vl-phone::after { content: ""; position: absolute; inset: 5px; border-radius: 48px; background: #111; z-index: 0; }
+.vl-phone .screen { position: relative; z-index: 1; height: 100%; border-radius: 44px; overflow: hidden; background: #fff; padding: 0 14px; display: flex; flex-direction: column; font-size: 11px; }
+.vl-phone .status { display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 8px 14px 0; font-weight: 600; font-size: 13px; }
+.vl-phone .island { width: 88px; height: 26px; background: #000; border-radius: 20px; }
+.vl-phone .sys { display: flex; gap: 4px; }
+.vl-phone .sys svg { width: 16px; height: 16px; }
+.vl-phone .appbar { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+.vl-phone .appbar svg { width: 18px; height: 18px; }
+.vl-phone .appbar .acts { display: flex; gap: 10px; }
+.vl-phone .store { font-size: 16px; font-weight: 650; letter-spacing: -0.01em; margin-right: auto; margin-left: 10px; }
+.vl-phone .tabs { display: flex; gap: 12px; margin: 14px 0 10px; font-size: 10px; color: var(--muted); }
+.vl-phone .tabs .on { color: var(--ink); font-weight: 600; }
+.vl-phone .edit { position: relative; border-radius: 4px; overflow: hidden; aspect-ratio: 1.15; }
+.vl-phone .edit img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.vl-phone .edit figcaption { position: absolute; left: 12px; bottom: 12px; color: #fff; font-size: 14px; font-weight: 500; }
+.vl-phone .edit small { display: block; font-size: 9px; opacity: .85; margin-bottom: 2px; }
+.vl-phone .newin { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 2px 8px; }
+.vl-phone .newin b { font-size: 14px; font-weight: 500; }
+.vl-phone .newin small { font-size: 9px; }
+.vl-phone .items { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.vl-phone .items img { aspect-ratio: .95; object-fit: cover; width: 100%; }
+.vl-phone .items small { display: block; font-size: 8px; color: var(--muted); margin-top: 6px; }
+.vl-phone .items span { display: block; font-size: 9px; }
+.vl-phone .items b { font-size: 9px; }
+.vl-phone .dock { margin-top: auto; display: flex; justify-content: space-around; padding: 10px 0 22px; border-top: 1px solid var(--line); background: #fff; }
+.vl-phone .dock svg { width: 18px; height: 18px; }
+
+/* ---------- Kepala section ---------- */
+.vl-head { text-align: center; display: grid; justify-items: center; gap: 18px; margin-bottom: 56px; }
+.vl-head h2, .head-split h2, .vl-close h2 { font-size: clamp(34px, 2.6vw + 10px, 48px); }
+.vl-head p { color: var(--muted); font-size: 18px; letter-spacing: -0.02em; max-width: 580px; }
+
+/* ---------- Most Wanted: marquee kartu produk ---------- */
+.vl-wanted { padding-top: 40px; }
+.head-split { display: flex; justify-content: space-between; align-items: center; gap: 40px; margin-bottom: 64px; }
+.head-split p { color: var(--muted); font-size: 18px; max-width: 400px; }
+.vl-wanted .rail { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.vl-wanted .track { display: flex; gap: 20px; width: max-content; animation: vl-mq 48s linear infinite; padding-block: 8px; }
+.vl-wanted .rail:hover .track { animation-play-state: paused; }
+.vl-wanted .track > li { width: 240px; flex-shrink: 0; }
+.vl-wanted .track .card { display: block; background: var(--cream); border-radius: 18px; padding: 8px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.vl-wanted .track .card:hover { transform: translateY(-6px); }
+.vl-wanted .pic { display: block; position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 224 / 325; background: #eee; }
+.vl-wanted .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.vl-wanted .card:hover .pic img { transform: scale(1.05); }
+.vl-wanted .meta { display: grid; grid-template-columns: 1fr auto; padding: 12px 8px 6px; font-size: 13px; }
+.vl-wanted .meta b { font-weight: 500; }
+.vl-wanted .meta small { grid-row: 2; color: var(--muted); font-size: 13px; }
+.vl-wanted .meta .price { grid-row: 1 / 3; grid-column: 2; align-self: center; }
+@keyframes vl-mq { to { transform: translateX(calc(-50% - 10px)); } }
+
+/* ---------- Why: tiga kartu fitur hidup ---------- */
+.vl-why { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.vl-why > li > h3 { font-family: var(--font-inter), sans-serif; letter-spacing: -0.01em; font-size: 20px; font-weight: 500; margin: 20px 4px 8px; }
+.vl-why > li > p { color: var(--muted); font-size: 16px; margin-inline: 4px; max-width: 46ch; }
+.vl-why .art { background: var(--cream); border-radius: var(--r-md); height: 360px; display: grid; place-items: center; padding: 24px; overflow: hidden; }
+
+/* ---------- How: kartu langkah berselang-seling ---------- */
+.vl-how { display: grid; gap: 36px; }
+.vl-how > li { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; background: var(--cream); border-radius: var(--r-lg); padding: 16px; min-height: 520px; }
+.vl-how > li.flip .text { order: 2; }
+.vl-how .text { padding: 40px 0 40px 40px; display: flex; flex-direction: column; }
+.vl-how li.flip .text { padding: 40px 40px 40px 0; }
+.vl-how .tag { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--brand); }
+.vl-how .tag img { width: 20px; height: 20px; }
+.vl-how .note { margin-top: 16px; color: var(--faint); font-size: 13px; }
+.vl-how h3 { font-size: 30px; margin: 0 0 16px; letter-spacing: -0.02em; }
+.vl-how .text > p { color: var(--muted); font-size: 15px; max-width: 480px; }
+.vl-how .text ul { margin-top: auto; padding-top: 32px; display: grid; gap: 12px; }
+.vl-how .text ul li { display: flex; gap: 12px; align-items: center; color: var(--muted); font-size: 15px; }
+.vl-how .text ul svg { width: 18px; height: 18px; color: var(--brand); }
+.vl-how .shot { background: var(--pink); border-radius: 20px; display: grid; align-items: center; overflow: hidden; padding: 40px 0 40px 40px; }
+.vl-how li.flip .shot { padding: 40px 40px 40px 0; }
+.vl-how .screen-card { width: 118%; border-radius: 14px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 24px 60px rgba(31,51,201,.14); }
+.vl-how li.flip .screen-card { justify-self: end; }
+
+/* ---------- Pricing ---------- */
+.vl-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 460px)); gap: 24px; justify-content: center; }
+.vl-plans .plan { background: var(--cream); border-radius: var(--r-md); padding: 32px; display: flex; flex-direction: column; }
+.vl-plans .plan.hot { background: var(--brand); color: #fff; }
+.vl-plans .name { font-size: 20px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+.vl-plans .price { font-family: var(--display); font-size: clamp(36px, 3vw + 8px, 48px); letter-spacing: -0.03em; font-weight: 500; margin-top: 12px; line-height: 1.1; }
+.vl-plans .price small { font-family: var(--font-inter), sans-serif; font-size: 15px; letter-spacing: 0; margin-left: 6px; color: var(--muted); }
+.vl-plans .hot .price small, .vl-plans .hot .d, .vl-plans .hot li { color: rgba(255,255,255,.82); }
+.vl-plans .d { color: var(--muted); font-size: 15px; margin-top: 10px; }
+.vl-plans ul { display: grid; gap: 12px; margin: 28px 0 32px; }
+.vl-plans li { display: flex; gap: 12px; align-items: center; color: var(--muted); font-size: 15px; }
+.vl-plans li svg { width: 15px; height: 15px; }
+.vl-plans .vl-btn { margin-top: auto; }
+
+/* ---------- Styled by Members ---------- */
+.vl-looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.vl-looks > li { background: var(--cream); border-radius: var(--r-md); padding: 8px 8px 12px; }
+.vl-looks figure { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 341 / 440; }
+.vl-looks figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.vl-looks > li:hover figure img { transform: scale(1.04); }
+.vl-looks .cap { display: flex; gap: 8px; align-items: baseline; padding: 14px 8px 4px; font-size: 15px; }
+.vl-looks .cap b { font-weight: 600; }
+.vl-looks .cap span { color: var(--muted); }
+.vl-looks.two { grid-template-columns: repeat(2, 1fr); }
+.vl-looks.demos figure { aspect-ratio: 16 / 10; }
+.vl-looks.demos figure img { object-position: top; }
+.vl-looks .desc { padding: 2px 8px 6px; color: var(--muted); font-size: 15px; line-height: 1.5; max-width: 46ch; }
+.vl-looks > li > a { display: block; border-radius: inherit; }
+.vl-looks .cap em { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-size: 14px; font-weight: 500; color: var(--brand); }
+.vl-looks .cap em svg { width: 16px; height: 16px; transition: translate .3s cubic-bezier(.2,.8,.2,1); }
+.vl-looks > li > a:hover .cap em svg { translate: 2px -2px; }
+.vl-looks.two figure { aspect-ratio: 546 / 319; }
+.vl-looks.two figure img { object-position: top; }
+.vl-looks.two ul li { grid-template-columns: 18px 1fr; color: var(--muted); font-size: 15px; }
+.vl-looks.two ul svg { width: 18px; height: 18px; color: var(--brand); }
+.vl-looks .label { display: block; color: var(--muted); font-size: 13px; margin: 18px 8px 10px; }
+.vl-looks ul { display: grid; gap: 16px; padding-inline: 8px; }
+.vl-looks ul li { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; font-size: 13px; }
+.vl-looks ul img { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; }
+.vl-looks ul b { font-weight: 500; }
+.vl-looks ul span small { display: block; color: var(--muted); font-size: 13px; }
+
+/* ---------- FAQ ---------- */
+.vl-faq { max-width: 720px; margin-inline: auto; border-top: 1px solid var(--line); }
+.vl-faq details { border-bottom: 1px solid var(--line); }
+.vl-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+.vl-faq summary::-webkit-details-marker { display: none; }
+.vl-faq summary svg { width: 20px; height: 20px; transition: rotate .35s cubic-bezier(.2,.8,.2,1); }
+.vl-faq details[open] summary svg { rotate: 45deg; }
+.vl-faq mark { background: rgba(47,75,255,.12); color: var(--ink); border-radius: 4px; padding: 0 3px; }
+.vl-faq .a p { color: var(--muted); font-size: 16px; padding: 0 48px 24px 0; max-width: 640px; }
+.vl-faq details::details-content { block-size: 0; overflow: hidden; transition: block-size .4s cubic-bezier(.2,.8,.2,1), content-visibility .4s allow-discrete; }
+.vl-faq details[open]::details-content { block-size: auto; }
+.vl { interpolate-size: allow-keywords; }
+
+/* ---------- CTA akhir ---------- */
+.vl-close { background: var(--cream); border-radius: var(--r-lg); display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; min-height: 600px; }
+.vl-close .copy { padding: 64px; display: flex; flex-direction: column; align-items: flex-start; }
+.vl-close .kicker { background: #fff; }
+.vl-close h2 { margin: 0 0 24px; }
+.vl-close h2 .line { display: block; }
+.vl-close .lead { color: var(--muted); font-size: 18px; max-width: 380px; margin-bottom: 24px; }
+.vl-close .contact { margin-top: 40px; }
+.vl-close .contact span { display: grid; line-height: 1.35; }
+.vl-close .contact small { color: var(--muted); font-size: 12px; }
+.vl-close .contact b { font-weight: 600; }
+.vl-close .contact a { color: var(--brand); font-size: 14px; font-weight: 500; }
+.vl-close .contact a:hover { text-decoration: underline; }
+.vl-close .peek { position: relative; display: flex; align-items: center; padding: 48px 40px 48px 0; }
+.vl-close .peek .vl-devices { padding-bottom: 40px; }
+.vl-close .peek .tilt { zoom: .62; }
+
+/* ---------- Footer ---------- */
+.vl-foot { padding: 0 0 40px; }
+.vl-foot .vl-wrap { border-top: 1px solid var(--line); padding-top: 32px; }
+.vl-foot .row { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.vl-foot .row nav { display: flex; gap: 28px; font-size: 14px; font-weight: 500; }
+.vl-foot .fine { margin-top: 32px; color: var(--muted); font-size: 13px; }
+.vl-foot .fine nav { font-weight: 400; gap: 20px; font-size: 13px; }
+.vl-foot a:hover { color: var(--brand); }
+.vl-foot .tag { font-weight: 600; color: var(--ink); }
+
+/* ---------- HP & tablet ---------- */
+@media (max-width: 959px) {
+    .vl-sec { padding-block: 80px; }
+    /* HP: header tetap lebar penuh berlatar putih (seperti Framer), tanpa berubah jadi pil. */
+    .vl-top, .vl-top.pill { padding-top: 0; background: #fff; }
+    .vl-top .bar, .vl-top.pill .bar { grid-template-columns: 1fr auto; width: calc(100% - 40px); padding: 0; height: 52px; background: transparent; border-color: transparent; box-shadow: none; backdrop-filter: none; }
+    .vl-top nav { display: none; }
+    .vl-hero { padding-top: 100px; }
+    .vl-hero .lead { font-size: 17px; }
+    .vl-hero .stage { min-height: 0; margin-top: 40px; }
+    .vl-hero .objects { display: none; }
+    .vl-devices { padding-bottom: 48px; }
+    .vl-devices .vl-desk { width: 92%; }
+    .vl-devices .tilt, .vl-close .peek .tilt { zoom: .42; }
+    .vl-devices.hero .tilt { transform: rotateX(8deg) rotateZ(-3deg); }
+    .vl-hero .chats { display: none; }
+    .vl-hero .stage { padding-bottom: 20px; }
+    .head-split { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 40px; }
+    .vl-wanted .track > li { width: 200px; }
+    .vl-why, .vl-looks { grid-template-columns: 1fr; }
+    .vl-how > li { grid-template-columns: 1fr; gap: 0; min-height: 0; padding: 12px; }
+    .vl-how > li.flip .text { order: 0; }
+    .vl-how .text, .vl-how li.flip .text { padding: 20px 12px 28px; }
+    .vl-how h3 { font-size: 26px; }
+    .vl-how .shot, .vl-how li.flip .shot { padding: 24px 0 24px 24px; }
+    .vl-how li.flip .shot { padding: 24px 24px 24px 0; }
+    .vl-looks.two { grid-template-columns: 1fr; }
+    .vl-plans { grid-template-columns: 1fr; }
+    .vl-plans .plan { padding: 24px; }
+    .vl-faq summary { font-size: 17px; }
+    .vl-close { grid-template-columns: 1fr; }
+    .vl-close .copy { padding: 36px 24px 0; }
+    .vl-close .peek { padding: 32px 24px 24px; }
+    .vl-foot .row nav { flex-wrap: wrap; gap: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vl-wanted .track { animation: none; }
+    .vl-wanted .rail { overflow-x: auto; }
+    .vl-btn, .vl-why .note, .vl-top, .vl-top .bar { transition: none; }
+}
+
+/* ---------- Tambahan Fashora ---------- */
+.vl-fine { margin-top: 20px; color: var(--faint); font-size: 13px; }
+.vl-fine.center { text-align: center; margin-top: 28px; }
+.vl-center { display: flex; justify-content: center; margin-top: 24px; }
+
+/* Kartu "kasir paham ukuran" */
+.vl-why .sizer { width: 100%; max-width: 270px; background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 10px 30px rgba(20,24,49,.07); font-size: 13px; }
+.vl-why .sizer .top { display: flex; gap: 10px; align-items: center; padding-bottom: 14px; border-bottom: 1px dashed var(--line); }
+.vl-why .sizer .thumb { width: 42px; height: 42px; border-radius: 10px; background: var(--pink); color: var(--brand); display: grid; place-items: center; }
+.vl-why .sizer .thumb svg { width: 22px; height: 22px; }
+.vl-why .sizer .top b { display: block; font-weight: 600; }
+.vl-why .sizer .top small { color: var(--brand); font-weight: 600; }
+.vl-why .sizer .lbl { display: block; color: var(--muted); margin: 12px 0 8px; font-size: 12px; }
+.vl-why .sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.vl-why .sizes button { position: relative; height: 38px; border-radius: 8px; background: var(--cream); border: 1.5px solid transparent; color: var(--ink); font-weight: 600; font-size: 13px; transition: border-color .2s, background-color .2s; }
+.vl-why .sizes button:hover { border-color: var(--line); }
+.vl-why .sizes button[aria-pressed="true"] { border-color: var(--brand); background: #fff; color: var(--brand); }
+.vl-why .sizes button.low::after { content: ""; position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+.vl-why .sizes button.out { color: var(--faint); text-decoration: line-through; }
+.vl-why .stock { margin: 10px 0 12px; font-size: 12px; color: var(--green); font-weight: 500; }
+.vl-why .stock.bad { color: var(--red); }
+.vl-why .sizer .vl-btn { height: 38px; font-size: 12px; transition: opacity .2s; }
+.vl-why .sizer .vl-btn.off { opacity: .35; }
+
+/* Kartu laporan untung-rugi */
+.vl-why .report { width: 100%; max-width: 290px; background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 10px 30px rgba(20,24,49,.07); font-size: 12px; }
+.vl-why .report > small { color: var(--muted); font-weight: 500; }
+.vl-why .report dl { margin-top: 10px; display: grid; gap: 8px; }
+.vl-why .report dl > div { display: flex; justify-content: space-between; gap: 10px; }
+.vl-why .report dt { color: var(--muted); }
+.vl-why .report dd { font-variant-numeric: tabular-nums; font-weight: 500; }
+.vl-why .report .total { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 2px; font-size: 14px; }
+.vl-why .report .total dt { color: var(--ink); font-weight: 600; }
+.vl-why .report .total dd { color: var(--green); font-weight: 700; }
+.vl-why .report .bar { display: flex; gap: 3px; height: 10px; margin-top: 14px; }
+.vl-why .report .bar i { border-radius: 4px; background: #9aa6c4; }
+.vl-why .report .bar i:nth-child(2) { background: var(--amber); }
+.vl-why .report .bar i:nth-child(3) { background: var(--green); }
+
+/* Untuk tim Anda */
+.vl-extra { margin: 32px auto 0; max-width: 944px; text-align: center; }
+.vl-extra h3, .vl-process h3 { font-family: var(--font-inter), sans-serif; font-size: 18px; letter-spacing: -0.01em; font-weight: 600; }
+.vl-extra p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+
+/* Proses tiga minggu + yang perlu disiapkan */
+.vl-process { margin: 56px auto 0; max-width: 944px; display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px; }
+.vl-process .weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+.vl-process .weeks li { display: grid; gap: 4px; align-content: start; font-size: 14px; }
+.vl-process .weeks .n { width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.vl-process .weeks small { color: var(--brand); font-weight: 600; font-size: 12px; }
+.vl-process .weeks b { font-weight: 600; }
+.vl-process .weeks p { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.vl-process .needs ul { display: grid; gap: 12px; margin-top: 20px; }
+.vl-process .needs li { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 14px; }
+.vl-process .needs svg { width: 18px; height: 18px; color: var(--brand); }
+
+/* Bar WhatsApp bawah (HP) */
+.vl-sticky { display: none; }
+@media (max-width: 959px) {
+    .vl-sticky { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 6px 6px 20px; box-shadow: 0 12px 30px rgba(20,24,49,.12); transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+    .vl-sticky b { font-size: 14px; font-weight: 600; }
+    .vl-sticky.hide { transform: translateY(140%); opacity: 0; }
+    .vl-foot { padding-bottom: 96px; }
+}
+@media (max-width: 959px) {
+    .vl-process { grid-template-columns: 1fr; gap: 32px; }
+    .vl-process .weeks { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 599px) {
+    /* Judul hero mengalir bebas di HP supaya tidak menyisakan satu kata per baris. */
+    .vl-hero h1 .line { display: inline; }
+    .vl-hero h1 .line + .line { margin-left: .24em; }
+}
+
+/* HP kecil (360–400px): satuan harga tidak terpotong, keterangan kartu desain bertumpuk, target sentuh footer ≥ 40px. */
+@media (max-width: 599px) {
+    .vl-plans .price small { display: block; margin: 6px 0 0; }
+    .vl-looks .cap { flex-wrap: wrap; row-gap: 2px; }
+    .vl-looks .cap em { flex-basis: 100%; margin: 6px 0 0; }
+    .vl-foot .row nav { gap: 0 4px; margin-inline: -6px; }
+    .vl-foot .row nav a { display: inline-flex; align-items: center; min-height: 40px; padding-inline: 6px; }
+}
+@media (max-width: 400px) {
+    .vl-devices .vl-desk { width: 88%; }
+    .vl-devices .tilt { right: 0; }
+    .vl-plans .price { font-size: 34px; }
+}
+
+/* Fitur di HP: layar dulu, lalu teks. Tangkapan layar diperbesar dan dipotong (bleed ke tepi kartu)
+   supaya isi UI masih terbaca, alih-alih seluruh layar desktop diperkecil jadi 270px. */
+@media (max-width: 599px) {
+    .vl-how { gap: 20px; }
+    .vl-how > li { padding: 8px; }
+    .vl-how .shot, .vl-how li.flip .shot { order: -1; aspect-ratio: 5 / 4; padding: 20px 0 0 20px; align-items: start; border-radius: 18px; }
+    .vl-how li.flip .screen-card { justify-self: start; }
+    .vl-how .screen-card { width: 170%; border-width: 4px; border-radius: 12px; box-shadow: 0 16px 40px rgba(31,51,201,.12); }
+    .vl-how .text, .vl-how li.flip .text { padding: 20px 12px 20px; }
+    .vl-how h3 { font-size: 24px; margin-bottom: 10px; }
+    .vl-how .text ul { padding-top: 18px; gap: 8px; }
+    .vl-how .text ul li { font-size: 14px; align-items: flex-start; gap: 10px; }
+    .vl-how .text ul svg { flex: none; margin-top: 2px; }
+    .vl-how .note { margin-top: 12px; }
+}
+
+/* Tautan teks biasa (tanpa panah) */
+.vl .text-link { color: var(--brand); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Animasi masuk hero (meniru "appear" Framer): elemen sudah tersembunyi sejak HTML pertama tampil,
+   jadi tidak ada kilatan konten jadi lalu menghilang. Hanya bila JS jalan dan gerak diizinkan.
+   GSAP menambah .js-motion saat mengambil alih; bila JS gagal, cadangan vl-safe memunculkan semua setelah 3 detik. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .vl:not(.js-motion) :is(.vl-top, .vl-hero h1 .w, .vl-hero .lead, .vl-hero .copy > .vl-btn, .vl-hero .vl-desk, .vl-hero [data-tilt] > .vl-phone, .vl-hero .objects .in, .vl-hero [data-chat]) {
+        opacity: 0;
+        animation: vl-safe 0s 3s forwards;
+    }
+}
+@keyframes vl-safe { to { opacity: 1; } }

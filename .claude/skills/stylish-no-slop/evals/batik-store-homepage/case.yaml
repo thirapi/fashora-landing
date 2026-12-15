@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: batik-store-homepage
+expected_outcome: |
+  A complete, fictional batik store homepage at its own route, in Indonesian with Rupiah prices.
+  It has one clear signature element that comes from the batik world (motifs, cloth, dye, makers),
+  few AI-design tells, no sideways scroll or hidden text at 360px, and passes typecheck and lint.
