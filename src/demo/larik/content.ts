@@ -1,8 +1,9 @@
+import { withBase } from "@/lib/base";
 // Isi demo template "Larik" (rumah batik fiktif, hasil uji skill stylish-no-slop, ciri AI slop sudah dibersihkan). Semua teks berbahasa Indonesia, harga Rupiah.
 // Demo hanya berisi beranda, jadi tautan ke halaman lain diarahkan ke bagian di halaman ini atau "#".
 // Foto: lihat public/assets/demo/larik/CREDITS.md.
 
-const IMG = "/assets/demo/larik";
+const IMG = withBase("/assets/demo/larik");
 
 export const META = {
     title: "Larik — Batik tulis & cap (demo template)",

@@ -5,6 +5,7 @@ import { rich } from "@/lib/rich";
 import { formatWhatsapp } from "@/lib/whatsapp";
 import { APP_SCREEN, BRAND, DESK_SCREEN, CLOSE, DESIGNS, FAQ, FOOTER, HERO, HOW, img, NAV, NAV_CTA, PRICING, STICKY, WA, WANTED, WHY } from "@/velo/content";
 import * as I from "@/components/velo/icons";
+import { withBase } from "@/lib/base";
 
 // Bagian halaman /v2. Semua statis (server component); gerak & interaksi ditambahkan oleh velo-motion.tsx lewat data-attribute.
 // Tombol WhatsApp memakai WaLink (data-cta dibaca Tracker).
@@ -12,7 +13,7 @@ import * as I from "@/components/velo/icons";
 export function Logo({ big }: { big?: boolean }) {
     return (
         <a className={big ? "vl-logo big" : "vl-logo"} href="#top" aria-label={`${BRAND}, ke atas`}>
-            <Image src="/assets/fashora-mark.svg" alt="" width={big ? 40 : 28} height={big ? 40 : 28} preload={!big} />
+            <Image src={withBase("/assets/fashora-mark.svg")} alt="" width={big ? 40 : 28} height={big ? 40 : 28} preload={!big} />
             <span translate="no">{BRAND}</span>
         </a>
     );

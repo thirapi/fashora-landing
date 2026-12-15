@@ -1,7 +1,8 @@
+import { withBase } from "@/lib/base";
 // Isi demo "Klowong" (toko batik fiktif). Semua nama, harga, ukuran, dan orang di sini karangan.
 // Foto: public/assets/demo/klowong/ (lihat CREDITS.md di folder itu).
 
-const IMG = "/assets/demo/klowong";
+const IMG = withBase("/assets/demo/klowong");
 
 export const META = {
     title: "Klowong, batik tulis Laweyan",

@@ -1,8 +1,9 @@
+import { withBase } from "@/lib/base";
 // Isi demo template "Pastela": label pakaian kasual perempuan (fiktif) dari Bandung, basic pastel yang dicelup setelah dijahit.
 // Semua tautan ke halaman lain diarahkan ke "#" / bagian di halaman ini, karena demo hanya berisi beranda.
 // Foto: Unsplash (lihat public/assets/demo/pastela/CREDITS.md). Ulasan dan nama pembeli adalah data contoh.
 
-const IMG = "/assets/demo/pastela";
+const IMG = withBase("/assets/demo/pastela");
 
 export const META = {
     title: "Pastela — Demo template",

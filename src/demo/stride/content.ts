@@ -1,9 +1,10 @@
+import { withBase } from "@/lib/base";
 // Demo template "Stride": toko perlengkapan lari fiktif di Jakarta (Kebayoran Baru, dekat GBK Senayan).
 // Bentuk awalnya dari beranda template Framer "Stride", lalu diubah: aset, bahasa, harga Rupiah, hero, bagian ukuran sepatu,
 // dan jadwal lari bareng. Semua teks, harga, dan path gambar ada di sini; markup di src/components/demo/stride/,
 // gaya di src/styles/demo-stride.css. Sumber foto & video: public/assets/demo/stride/CREDITS.md.
 
-const A = "/assets/demo/stride";
+const A = withBase("/assets/demo/stride");
 export const img = (name: string) => `${A}/${name}`;
 
 export const META = {

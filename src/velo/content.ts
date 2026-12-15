@@ -14,8 +14,9 @@ import pastelaImg from "../../public/assets/shots/tpl-pastela.webp";
 import klowongImg from "../../public/assets/shots/tpl-klowong.webp";
 import dashImg from "../../public/assets/shots/dashboard-laptop.webp";
 import type { StaticImageData } from "next/image";
+import { withBase } from "@/lib/base";
 
-const A = "/assets/velo";
+const A = withBase("/assets/velo");
 export const img = (name: string) => `${A}/${name}`;
 
 export const BRAND = "Fashora";
@@ -205,21 +206,21 @@ export const DESIGNS = {
             kind: "Pakaian olahraga",
             desc: "Tampilan tegas dengan video di halaman utama, cocok untuk merek pakaian olahraga dan aktif.",
             img: strideImg,
-            demo: "/demo/stride",
+            demo: withBase("/demo/stride/"),
         },
         {
             name: "Pastela",
             kind: "Busana wanita",
             desc: "Tampilan lembut bernuansa pastel dengan foto produk yang menonjol dan tabel ukuran, cocok untuk busana kasual wanita.",
             img: pastelaImg,
-            demo: "/demo/pastela",
+            demo: withBase("/demo/pastela/"),
         },
         {
             name: "Klowong",
             kind: "Batik & kain",
             desc: "Tampilan tenang dengan foto kain yang bisa diperbesar dan tabel detail produk, cocok untuk toko batik, tenun, dan wastra.",
             img: klowongImg,
-            demo: "/demo/klowong",
+            demo: withBase("/demo/klowong/"),
         },
     ],
     demoLabel: "Buka demo",

@@ -5,6 +5,7 @@ import { Tracker } from "@/components/tracker";
 import { WA_NUMBER } from "@/lib/whatsapp";
 import { EVENT, META } from "@/velo/content";
 import "@/styles/velo.css";
+import { withBase } from "@/lib/base";
 
 // Landing Fashora: website fesyen + kasir fesyen. Alur & gaya diturunkan dari Framer "Velo Store".
 // Isi di src/velo/content.ts (fakta harga/fitur dari src/content.ts); komponen di components/velo/; gaya di styles/velo.css.
@@ -18,14 +19,14 @@ export const metadata: Metadata = {
     description: META.description,
     alternates: { canonical: "/" },
     robots: { index: true, follow: true },
-    icons: { icon: "/assets/fashora-mark.svg" },
+    icons: { icon: withBase("/assets/fashora-mark.svg") },
     openGraph: {
         type: "website",
         locale: "id_ID",
         title: META.title,
         description: META.description,
         url: "/",
-        images: [{ url: "/assets/shots/kasir-tablet.webp", width: 2360, height: 1640 }],
+        images: [{ url: withBase("/assets/shots/kasir-tablet.webp"), width: 2360, height: 1640 }],
     },
     twitter: { card: "summary_large_image", title: META.title, description: META.description },
 };
