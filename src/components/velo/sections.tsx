@@ -5,16 +5,31 @@ import { rich } from "@/lib/rich";
 import { formatWhatsapp } from "@/lib/whatsapp";
 import { APP_SCREEN, BRAND, DESK_SCREEN, CLOSE, DESIGNS, FAQ, FOOTER, HERO, HOW, img, NAV, NAV_CTA, PRICING, STICKY, WA, WANTED, WHY } from "@/velo/content";
 import * as I from "@/components/velo/icons";
-import { withBase } from "@/lib/base";
 
 // Bagian halaman /v2. Semua statis (server component); gerak & interaksi ditambahkan oleh velo-motion.tsx lewat data-attribute.
 // Tombol WhatsApp memakai WaLink (data-cta dibaca Tracker).
 
-export function Logo({ big }: { big?: boolean }) {
+/** Logo horizontal Fashora: monogram F. (satu garis + titik) menggantikan huruf F, lalu ASHORA dalam Amarna.
+ *  Konstruksi dari Brand Identity 2026: tebal garis = modul x (50 unit). `tone`: "grad" (latar terang, gradasi
+ *  hitam ke crimson, titik hitam, kata crimson) atau "white" (latar Burgundy/hitam/foto). */
+export function Logo({ big, tone = "grad" }: { big?: boolean; tone?: "grad" | "white" }) {
+    const id = `fm-${tone}${big ? "-b" : ""}`;
+    const stroke = tone === "white" ? "#fff" : `url(#${id})`;
     return (
-        <a className={big ? "vl-logo big" : "vl-logo"} href="#top" aria-label={`${BRAND}, ke atas`}>
-            <Image src={withBase("/assets/fashora-mark.svg")} alt="" width={big ? 40 : 28} height={big ? 40 : 28} preload={!big} />
-            <span translate="no">{BRAND}</span>
+        <a className={`vl-logo ${tone}${big ? " big" : ""}`} href="#top" translate="no" aria-label={`${BRAND}, ke atas`}>
+            <svg viewBox="0 13 1290 435" aria-hidden="true">
+                {tone === "grad" && (
+                    <defs>
+                        <linearGradient id={id} x1="0" y1="13" x2="0" y2="448" gradientUnits="userSpaceOnUse">
+                            <stop offset=".12" stopColor="#000" />
+                            <stop offset="1" stopColor="#B3264F" />
+                        </linearGradient>
+                    </defs>
+                )}
+                <path d="M25 423V83A45 45 0 0 1 70 38H302A45 45 0 0 1 302 128H151A51 51 0 0 0 151 230H257" fill="none" stroke={stroke} strokeWidth="50" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="330" cy="228" r="27" fill={tone === "white" ? "#fff" : "#000"} />
+                <text x="402" y="299">ASHORA</text>
+            </svg>
         </a>
     );
 }
@@ -521,7 +536,7 @@ export function Close({ number }: { number: string }) {
                             ))}
                         </h2>
                         <p className="lead">{CLOSE.lead}</p>
-                        <Wa cta="final" message={WA.final} number={number}>
+                        <Wa cta="final" message={WA.final} number={number} className="vl-btn light">
                             {CLOSE.cta}
                         </Wa>
                         <div className="contact">
