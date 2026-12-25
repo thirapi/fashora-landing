@@ -3,7 +3,7 @@
 //
 // Fakta harga & fitur SEMENTARA mengikuti landing Exa Commerce (website) dan ExaPOS (kasir):
 //   Website: Rp2.999.999 tahun pertama, perpanjangan Rp2.000.000/tahun, tayang ±3 minggu.
-//   Kasir: Rp5 jt/tahun, kasir + stok + kulakan/utang + kas + laba rugi + neraca + multi-cabang, varian ukuran.
+//   Kasir: Rp5.999.999 tahun pertama, perpanjangan Rp5.000.000/tahun, kasir + stok + kulakan/utang + kas + laba rugi + neraca + multi-cabang, varian ukuran.
 // Bila produk/harga Fashora berbeda, ubah di sini.
 // Jangan menambah testimoni, angka, atau kelangkaan yang tidak ada datanya.
 //
@@ -33,7 +33,7 @@ export type Template = { name: string; kind: string; domain: string; img: Static
 
 export const PRICES = {
     web: { name: "Website & toko online", amount: "Rp2.999.999", unit: "tahun pertama", renewal: "Tahun berikutnya Rp2.000.000/tahun." },
-    pos: { name: "Kasir & pembukuan", amount: "Rp5.000.000", unit: "per tahun", renewal: "Semua cabang dalam satu akun." },
+    pos: { name: "Kasir & pembukuan", amount: "Rp5.999.999", unit: "tahun pertama", renewal: "Tahun berikutnya Rp5.000.000/tahun." },
 };
 
 /** Harga paket gabungan. null = belum ditetapkan; halaman menampilkan dua harga terpisah. */
@@ -172,7 +172,7 @@ export const FAQ: Qa[] = [
     { q: "Saya punya beberapa cabang.", a: "Semua cabang bisa dipantau dari satu akun pemilik, dari mana saja." },
     { q: "Harus beli mesin kasir mahal?", a: "Tidak perlu. Kasir dibuka lewat browser di HP, tablet, atau laptop yang sudah ada. Printer thermal 58/80 mm juga bisa dipakai." },
     { q: "Takut kasir main-main.", a: "Setiap transaksi tercatat atas nama kasir. ==Laporan keuangan dan harga modal hanya bisa dilihat pemilik.==" },
-    { q: "Ada biaya tersembunyi?", a: "Tidak ada. Website Rp2.999.999 di tahun pertama sudah termasuk domain .com, hosting, pemeliharaan, dan keamanan. Kasir Rp5 juta per tahun." },
+    { q: "Ada biaya tersembunyi?", a: "Tidak ada. Website Rp2.999.999 di tahun pertama sudah termasuk domain .com, hosting, pemeliharaan, dan keamanan. Kasir Rp5.999.999 di tahun pertama, lalu Rp5.000.000 per tahun." },
 ];
 
 export const CLOSE = {
