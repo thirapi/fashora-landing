@@ -239,12 +239,12 @@
 .vl-how li.flip .screen-card { justify-self: end; }
 
 /* ---------- Pricing ---------- */
-.vl-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 460px)); gap: 24px; justify-content: center; }
+.vl-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
 .vl-plans .plan { background: var(--cream); border-radius: var(--r-md); padding: 32px; display: flex; flex-direction: column; }
 .vl-plans .plan.hot { background: var(--brand); color: #fff; }
 .vl-plans .name { font-size: 20px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
-.vl-plans .price { font-family: var(--display); font-size: clamp(42px, 3vw + 12px, 56px); letter-spacing: -0.01em; font-weight: 600; font-variant-numeric: lining-nums; margin-top: 12px; line-height: 1.1; }
-.vl-plans .price small { font-family: var(--sans); font-size: 15px; letter-spacing: 0; margin-left: 6px; color: var(--muted); }
+.vl-plans .price { font-family: var(--display); font-size: clamp(40px, 2vw + 20px, 50px); letter-spacing: -0.01em; font-weight: 600; font-variant-numeric: lining-nums; margin-top: 12px; line-height: 1.1; }
+.vl-plans .price small { display: block; margin-top: 4px; font-family: var(--sans); font-size: 15px; letter-spacing: 0; color: var(--muted); }
 .vl-plans .hot .price small, .vl-plans .hot .d, .vl-plans .hot li { color: rgba(255,255,255,.82); }
 .vl-plans .d { color: var(--muted); font-size: 15px; margin-top: 10px; }
 .vl-plans ul { display: grid; gap: 12px; margin: 28px 0 32px; }

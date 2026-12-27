@@ -3,12 +3,12 @@
 //
 // Fakta harga & fitur SEMENTARA mengikuti landing Exa Commerce (website) dan ExaPOS (kasir):
 //   Website: Rp2.999.999 tahun pertama, perpanjangan Rp2.000.000/tahun, tayang ±3 minggu.
+//   Bundle (website + toko online + kasir): Rp6.999.999 tahun pertama, perpanjangan Rp6.000.000/tahun.
 //   Kasir: Rp5.999.999 tahun pertama, perpanjangan Rp5.000.000/tahun, kasir + stok + kulakan/utang + kas + laba rugi + neraca + multi-cabang, varian ukuran.
 // Bila produk/harga Fashora berbeda, ubah di sini.
 // Jangan menambah testimoni, angka, atau kelangkaan yang tidak ada datanya.
 //
 // TODO (perlu keputusan sebelum tayang):
-//   - Harga paket gabungan. Sementara dua harga produk ditampilkan apa adanya (BUNDLE.amount = null).
 //   - Apakah stok website & kasir tersambung otomatis? Belum diklaim di mana pun di halaman ini.
 //   - Apakah toko online mendukung varian ukuran/warna? Belum diklaim (hanya kasir yang terbukti).
 //   - Situs klien fesyen asli untuk bagian bukti. Sementara belum ada bagian situs klien.
@@ -34,13 +34,18 @@ export type Template = { name: string; kind: string; domain: string; img: Static
 export const PRICES = {
     web: { name: "Website & toko online", amount: "Rp2.999.999", unit: "tahun pertama", renewal: "Tahun berikutnya Rp2.000.000/tahun." },
     pos: { name: "Kasir & pembukuan", amount: "Rp5.999.999", unit: "tahun pertama", renewal: "Tahun berikutnya Rp5.000.000/tahun." },
+    bundle: {
+        name: "Bundle website + kasir",
+        amount: "Rp6.999.999",
+        unit: "tahun pertama",
+        renewal: "Tahun berikutnya Rp6.000.000/tahun.",
+        // Selisih dari membeli dua paket terpisah: 2.999.999 + 5.999.999 − 6.999.999; (2 jt + 5 jt) − 6 jt.
+        items: ["Semua isi paket website & toko online", "Semua isi paket kasir & pembukuan", "Hemat Rp2.000.000 di tahun pertama", "Hemat Rp1.000.000 setiap tahun berikutnya"],
+    },
 };
 
-/** Harga paket gabungan. null = belum ditetapkan; halaman menampilkan dua harga terpisah. */
-export const BUNDLE: { amount: string | null; note: string } = {
-    amount: null,
-    note: "Ambil salah satu atau keduanya. Tanyakan penawaran paket gabungan ke tim kami.",
-};
+/** Catatan di bawah judul Harga. */
+export const BUNDLE = { note: "Ambil salah satu, atau keduanya sekaligus dengan harga bundle." };
 
 export const META = {
     title: "Fashora · Butik Anda, laku di toko dan di online.",
@@ -50,7 +55,9 @@ export const META = {
 
 export const WA = {
     hero: "Halo Fashora, saya mau konsultasi website & kasir untuk toko fesyen saya.",
-    price: "Halo Fashora, saya mau tanya penawaran paket website + kasir.",
+    price: "Halo Fashora, saya mau tanya paket bundle website + toko online + kasir.",
+    priceWeb: "Halo Fashora, saya mau tanya paket website & toko online.",
+    pricePos: "Halo Fashora, saya mau tanya paket kasir & pembukuan.",
     template: "Halo Fashora, saya mau diskusi desain website untuk brand fesyen saya.",
     final: "FASHION",
 };
@@ -172,7 +179,7 @@ export const FAQ: Qa[] = [
     { q: "Saya punya beberapa cabang.", a: "Semua cabang bisa dipantau dari satu akun pemilik, dari mana saja." },
     { q: "Harus beli mesin kasir mahal?", a: "Tidak perlu. Kasir dibuka lewat browser di HP, tablet, atau laptop yang sudah ada. Printer thermal 58/80 mm juga bisa dipakai." },
     { q: "Takut kasir main-main.", a: "Setiap transaksi tercatat atas nama kasir. ==Laporan keuangan dan harga modal hanya bisa dilihat pemilik.==" },
-    { q: "Ada biaya tersembunyi?", a: "Tidak ada. Website Rp2.999.999 di tahun pertama sudah termasuk domain .com, hosting, pemeliharaan, dan keamanan. Kasir Rp5.999.999 di tahun pertama, lalu Rp5.000.000 per tahun." },
+    { q: "Ada biaya tersembunyi?", a: "Tidak ada. Website Rp2.999.999 di tahun pertama sudah termasuk domain .com, hosting, pemeliharaan, dan keamanan. Setelahnya Rp2.000.000 per tahun. Kasir Rp5.999.999 di tahun pertama, lalu Rp5.000.000 per tahun. Ambil keduanya sebagai bundle: Rp6.999.999 di tahun pertama, lalu Rp6.000.000 per tahun." },
 ];
 
 export const CLOSE = {

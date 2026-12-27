@@ -407,7 +407,7 @@ export function Pricing({ number }: { number: string }) {
                                     </li>
                                 ))}
                             </ul>
-                            <Wa cta={p.featured ? "price-web" : "price-pos"} message={WA.price} number={number} className={p.featured ? "vl-btn block light" : "vl-btn block ghost"}>
+                            <Wa cta={p.ctaId} message={p.message} number={number} className={p.featured ? "vl-btn block light" : "vl-btn block ghost"}>
                                 {p.cta}
                             </Wa>
                         </div>
