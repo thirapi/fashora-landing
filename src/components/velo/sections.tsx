@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { WaLink } from "@/components/wa-link";
 import { rich } from "@/lib/rich";
 import { formatWhatsapp } from "@/lib/whatsapp";
-import { APP_SCREEN, BRAND, DESK_SCREEN, CLOSE, DESIGNS, FAQ, FOOTER, HERO, HOW, img, NAV, NAV_CTA, PRICING, STICKY, WA, WANTED, WHY } from "@/velo/content";
+import { APP_SCREEN, BRAND, PROCESS, DESK_SCREEN, CLOSE, DESIGNS, FAQ, FOOTER, HERO, HOW, img, NAV, NAV_CTA, PRICING, STICKY, WA, WANTED, WHY } from "@/velo/content";
 import * as I from "@/components/velo/icons";
 
 // Bagian halaman /v2. Semua statis (server component); gerak & interaksi ditambahkan oleh velo-motion.tsx lewat data-attribute.
@@ -413,36 +413,47 @@ export function Pricing({ number }: { number: string }) {
                         </div>
                     ))}
                 </div>
-                <div className="vl-extra">
-                    <div>
-                        <h3>{PRICING.team.t}</h3>
-                        <p>{PRICING.team.items.map((t, i) => (i ? t[0].toLowerCase() + t.slice(1) : t)).join(", ")}.</p>
-                    </div>
+                <div className="vl-team">
+                    <h3>{PROCESS.teamTitle}</h3>
+                    <ul>
+                        {PROCESS.team.map((t) => (
+                            <li key={t}>
+                                <I.Check />
+                                {t}
+                            </li>
+                        ))}
+                    </ul>
                 </div>
                 <div className="vl-process">
                     <div>
-                        <h3>{PRICING.processTitle}</h3>
-                        <ol className="weeks">
-                            {PRICING.steps.map((s, i) => (
-                                <li key={s.t}>
-                                    <span className="n">{i + 1}</span>
-                                    <small>{s.when}</small>
-                                    <b>{s.t}</b>
-                                    <p>{s.d}</p>
-                                </li>
-                            ))}
-                        </ol>
+                        <h3>{PROCESS.title}</h3>
+                        <div className="track" data-weeks>
+                            <i className="rail" aria-hidden="true">
+                                <i data-rail />
+                            </i>
+                            <ol className="weeks">
+                                {PROCESS.steps.map((s, i) => (
+                                    <li key={s.t} data-step>
+                                        <span className="n">{i + 1}</span>
+                                        <small>{s.when}</small>
+                                        <b>{s.t}</b>
+                                        <p>{s.d}</p>
+                                    </li>
+                                ))}
+                            </ol>
+                        </div>
                     </div>
                     <div className="needs">
-                        <h3>{PRICING.needsTitle}</h3>
+                        <h3>{PROCESS.needsTitle}</h3>
                         <ul>
-                            {PRICING.needs.map((n) => (
-                                <li key={n}>
+                            {PROCESS.needs.map((t) => (
+                                <li key={t}>
                                     <I.CheckDot />
-                                    {n}
+                                    {t}
                                 </li>
                             ))}
                         </ul>
+                        <p className="aside">{PROCESS.needsNote}</p>
                     </div>
                 </div>
             </div>
@@ -455,12 +466,12 @@ export function Designs({ number }: { number: string }) {
         <section className="vl-sec" id="desain">
             <div className="vl-wrap">
                 <Head title={DESIGNS.title} lead={DESIGNS.lead} />
-                <ul className={DESIGNS.items.length === 2 ? "vl-looks two demos" : "vl-looks demos"}>
+                <ul className={DESIGNS.items.length % 2 === 0 ? "vl-looks two demos" : "vl-looks demos"}>
                     {DESIGNS.items.map((d) => {
                         const body = (
                             <>
                                 <figure>
-                                    <Image src={d.img} alt={`Contoh desain ${d.name}`} sizes="(min-width: 960px) 360px, 100vw" placeholder="blur" />
+                                    <Image src={d.img} alt={`Contoh desain ${d.name}`} sizes="(min-width: 960px) 560px, 100vw" placeholder="blur" />
                                 </figure>
                                 <p className="cap">
                                     <b>{d.name}</b>
@@ -558,7 +569,7 @@ export function Close({ number }: { number: string }) {
     );
 }
 
-export function Footer({ number }: { number: string }) {
+export function Footer() {
     return (
         <footer className="vl-foot">
             <div className="vl-wrap">
@@ -570,9 +581,6 @@ export function Footer({ number }: { number: string }) {
                                 {n.label}
                             </a>
                         ))}
-                        <a href={`https://wa.me/${number}`} target="_blank" rel="noopener" data-cta="footer">
-                            WhatsApp
-                        </a>
                     </nav>
                 </div>
                 <div className="row fine">

@@ -48,12 +48,12 @@ export default function FashoraPage() {
                 <Wanted />
                 <Why />
                 <How />
-                <Pricing number={wa} />
                 <Designs number={wa} />
+                <Pricing number={wa} />
                 <Faq />
                 <Close number={wa} />
             </main>
-            <Footer number={wa} />
+            <Footer />
             <Sticky number={wa} />
         </div>
     );

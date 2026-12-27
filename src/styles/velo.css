@@ -42,7 +42,9 @@
 .vl button { font: inherit; border: 0; cursor: pointer; }
 .vl svg { flex-shrink: 0; }
 /* Judul: Cormorant Garamond 500. Serif ber-x-height kecil, jadi ukurannya dinaikkan dan spasi hurufnya hampir netral. */
-.vl h1, .vl h2, .vl h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.012em; line-height: 1; text-wrap: balance; }
+.vl h1, .vl h2, .vl h3 { font-variant-numeric: lining-nums; font-family: var(--display); font-weight: 500; letter-spacing: -0.012em; line-height: 1; text-wrap: balance; }
+/* Paragraf: hindari satu kata sendirian di baris terakhir. */
+.vl p, .vl li, .vl summary, .vl dd { text-wrap: pretty; }
 .vl :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
 
 .vl-wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
@@ -289,6 +291,7 @@
 .vl-faq details[open] summary svg { rotate: 45deg; }
 .vl-faq mark { background: rgba(179,38,79,.12); color: var(--ink); border-radius: 4px; padding: 0 3px; }
 .vl-faq .a p { color: var(--muted); font-size: 16px; padding: 0 48px 24px 0; max-width: 640px; }
+@media (max-width: 599px) { .vl-faq .a p { padding-right: 8px; } }
 .vl-faq details::details-content { block-size: 0; overflow: hidden; transition: block-size .4s cubic-bezier(.2,.8,.2,1), content-visibility .4s allow-discrete; }
 .vl-faq details[open]::details-content { block-size: auto; }
 .vl { interpolate-size: allow-keywords; }
@@ -299,6 +302,7 @@
 .vl-close .kicker { background: #fff; }
 .vl-close h2 { margin: 0 0 24px; }
 .vl-close h2 .line { display: block; }
+@media (max-width: 400px) { .vl-close h2 { font-size: 36px; } }
 .vl-close .lead { color: rgba(255,255,255,.8); font-size: 18px; max-width: 380px; margin-bottom: 24px; }
 .vl-close .contact { margin-top: 40px; }
 .vl-close .contact span { display: grid; line-height: 1.35; }
@@ -397,26 +401,9 @@
 .vl-why .report .total dt { color: var(--ink); font-weight: 600; }
 .vl-why .report .total dd { color: var(--green); font-weight: 700; }
 .vl-why .report .bar { display: flex; gap: 3px; height: 10px; margin-top: 14px; }
-.vl-why .report .bar i { border-radius: 4px; background: #9aa6c4; }
+.vl-why .report .bar i { border-radius: 4px; background: #c9bfc3; }
 .vl-why .report .bar i:nth-child(2) { background: var(--amber); }
 .vl-why .report .bar i:nth-child(3) { background: var(--green); }
-
-/* Untuk tim Anda */
-.vl-extra { margin: 32px auto 0; max-width: 944px; text-align: center; }
-.vl-extra h3, .vl-process h3 { font-family: var(--sans); font-size: 18px; letter-spacing: -0.01em; font-weight: 600; }
-.vl-extra p { margin-top: 8px; color: var(--muted); font-size: 15px; }
-
-/* Proses tiga minggu + yang perlu disiapkan */
-.vl-process { margin: 56px auto 0; max-width: 944px; display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px; }
-.vl-process .weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
-.vl-process .weeks li { display: grid; gap: 4px; align-content: start; font-size: 14px; }
-.vl-process .weeks .n { width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-.vl-process .weeks small { color: var(--brand); font-weight: 600; font-size: 12px; }
-.vl-process .weeks b { font-weight: 600; }
-.vl-process .weeks p { color: var(--muted); font-size: 13px; line-height: 1.45; }
-.vl-process .needs ul { display: grid; gap: 12px; margin-top: 20px; }
-.vl-process .needs li { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 14px; }
-.vl-process .needs svg { width: 18px; height: 18px; color: var(--brand); }
 
 /* Bar WhatsApp bawah (HP) */
 .vl-sticky { display: none; }
@@ -425,10 +412,6 @@
     .vl-sticky b { font-size: 14px; font-weight: 600; }
     .vl-sticky.hide { transform: translateY(140%); opacity: 0; }
     .vl-foot { padding-bottom: 96px; }
-}
-@media (max-width: 959px) {
-    .vl-process { grid-template-columns: 1fr; gap: 32px; }
-    .vl-process .weeks { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 599px) {
     /* Judul hero mengalir bebas di HP supaya tidak menyisakan satu kata per baris. */
@@ -479,3 +462,60 @@
     }
 }
 @keyframes vl-safe { to { opacity: 1; } }
+
+/* Screenshot fitur terbuka dari tengah saat masuk layar (CSS scroll-driven; browser lama: langsung tampil). */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .vl-how .screen-card { animation: vl-open linear both; animation-timeline: view(); animation-range: entry 5% cover 38%; }
+    }
+}
+@keyframes vl-open {
+    from { clip-path: inset(14% 10% 14% 10% round 14px); transform: translateY(28px) scale(.97); }
+    to { clip-path: inset(0 0 0 0 round 14px); transform: none; }
+}
+
+/* Tablet: tautan footer tetap enak disentuh (≥ 40px). */
+@media (max-width: 959px) {
+    .vl-foot .row nav a { display: inline-flex; align-items: center; min-height: 40px; }
+}
+
+/* ---------- Setelah harga: untuk tim, tayang tiga minggu, dan yang dibutuhkan dari klien ---------- */
+.vl-team { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 32px; padding: 22px 32px; border: 1px solid var(--line); border-radius: var(--r-md); }
+.vl-team h3 { font-family: var(--sans); font-size: 17px; font-weight: 600; letter-spacing: 0; }
+.vl-team ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; }
+.vl-team li { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 16px; }
+.vl-team li svg { width: 17px; height: 17px; color: var(--brand); }
+
+.vl-process { --gap: 28px; margin-top: 80px; display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 72px; align-items: start; }
+.vl-process h3 { font-size: 32px; }
+.vl-process .track { position: relative; margin-top: 32px; }
+.vl-process .rail { position: absolute; top: 18px; left: 18px; right: calc((100% - 3 * var(--gap)) / 4 - 18px); height: 1px; background: var(--line); }
+.vl-process .rail i { display: block; width: 100%; height: 100%; background: var(--brand); transform-origin: 0 50%; }
+.vl-process .weeks { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.vl-process .n { width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 15px; font-weight: 600; box-shadow: 0 0 0 6px #fff; margin-bottom: 18px; }
+.vl-process .weeks small { display: block; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.vl-process .weeks b { display: block; font-size: 19px; font-weight: 500; margin: 4px 0 8px; }
+.vl-process .weeks p { color: var(--muted); font-size: 15px; line-height: 1.5; }
+.vl-process .needs ul { margin-top: 32px; border-bottom: 1px solid var(--line); }
+.vl-process .needs li { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.vl-process .needs svg { width: 18px; height: 18px; color: var(--brand); }
+.vl-process .needs .aside { margin-top: 16px; color: var(--muted); font-size: 15px; }
+
+@media (max-width: 959px) {
+    .vl-team { justify-content: flex-start; padding: 22px 24px; }
+    .vl-team { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .vl-team ul { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 40px; }
+    .vl-process { grid-template-columns: 1fr; gap: 56px; margin-top: 64px; }
+    .vl-process h3 { font-size: 30px; }
+}
+@media (max-width: 599px) {
+    .vl-team ul { grid-template-columns: 1fr; }
+    /* HP: garis penghubung per langkah (dari lingkaran ke lingkaran berikutnya), jadi tidak menjulur melewati langkah terakhir. */
+    .vl-process .rail { display: none; }
+    .vl-process .weeks li { position: relative; }
+    .vl-process .weeks li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 42px; bottom: -22px; width: 1px; background: var(--brand); opacity: .35; }
+    .vl-process .weeks { grid-template-columns: 1fr; gap: 28px; }
+    .vl-process .weeks li { display: grid; grid-template-columns: 36px 1fr; column-gap: 18px; }
+    .vl-process .n { grid-row: 1 / span 3; margin: 0; }
+    .vl-process .weeks small { padding-top: 2px; }
+}

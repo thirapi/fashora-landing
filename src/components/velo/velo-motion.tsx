@@ -10,6 +10,7 @@ import { useEffect } from "react";
 
 const MOTION = "(prefers-reduced-motion: no-preference)";
 const DESK = "(min-width: 960px)";
+const ROW = "(min-width: 600px)";
 
 export function VeloMotion({ rootId }: { rootId: string }) {
     useEffect(() => {
@@ -19,15 +20,15 @@ export function VeloMotion({ rootId }: { rootId: string }) {
         let cancelled = false;
 
         (async () => {
-            const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+            const [{ gsap }, { ScrollTrigger }, { SplitText }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger"), import("gsap/SplitText")]);
             if (cancelled) return;
-            gsap.registerPlugin(ScrollTrigger);
+            gsap.registerPlugin(ScrollTrigger, SplitText);
             ScrollTrigger.config({ ignoreMobileResize: true });
             const mm = gsap.matchMedia(root);
             const $ = <T extends HTMLElement = HTMLElement>(sel: string) => Array.from(root.querySelectorAll<T>(sel));
 
-            mm.add({ motion: MOTION, desk: `${DESK} and ${MOTION}` }, (ctx) => {
-                const { motion, desk } = ctx.conditions as { motion: boolean; desk: boolean };
+            mm.add({ motion: MOTION, desk: `${DESK} and ${MOTION}`, wide: `${ROW} and ${MOTION}` }, (ctx) => {
+                const { motion, desk, wide } = ctx.conditions as { motion: boolean; desk: boolean; wide: boolean };
                 if (!motion) return;
                 root.classList.add("js-motion");
 
@@ -89,7 +90,53 @@ export function VeloMotion({ rootId }: { rootId: string }) {
                         { rotateX: 0, rotateY: 0, rotateZ: 0, y: -40, ease: "none", scrollTrigger: { trigger: tilt, start: "top 80%", end: "bottom 30%", scrub: true } },
                     );
 
-                return () => root.classList.remove("js-motion");
+                /* Judul section: tiap baris naik dari balik "masker" saat masuk layar, sekali saja.
+                   Dipecah per baris (bukan per huruf) setelah font Cormorant siap, supaya pemenggalan barisnya benar.
+                   Masker memotong ekor huruf (g, y), jadi setelah selesai pecahan dikembalikan ke teks asli. */
+                const splits: { revert: () => void }[] = [];
+                document.fonts.ready.then(() =>
+                    ctx.add(() => {
+                        $(".vl-head h2, .head-split h2, .vl-close h2").forEach((el) => {
+                            splits.push(
+                                SplitText.create(el, {
+                                    type: "lines",
+                                    mask: "lines",
+                                    onSplit: (self) =>
+                                        gsap.from(self.lines, {
+                                            yPercent: 110,
+                                            duration: 1.1,
+                                            stagger: 0.09,
+                                            ease,
+                                            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+                                            onComplete: () => self.revert(),
+                                        }),
+                                }),
+                            );
+                        });
+                        ScrollTrigger.refresh();
+                    }),
+                );
+
+                /* Tayang tiga minggu: garis penghubung lingkaran langkah tergambar saat masuk layar dan langkah muncul
+                   saat garis sampai (baris, ≥600px); di HP garis tegak memanjang mengikuti scroll. */
+                const weeks = root.querySelector<HTMLElement>("[data-weeks]");
+                const rail = weeks?.querySelector<HTMLElement>("[data-rail]");
+                const steps = $("[data-step]");
+                if (weeks && rail) {
+                    if (wide) {
+                        const wt = gsap.timeline({ scrollTrigger: { trigger: weeks, start: "top 78%", once: true } });
+                        wt.fromTo(rail, { scaleX: 0 }, { scaleX: 1, duration: 1.8, ease: "power2.inOut" }, 0);
+                        steps.forEach((s, i) => wt.from(s, { opacity: 0, y: 18, duration: 0.8, ease }, 0.2 + i * 0.38));
+                    } else {
+                        gsap.fromTo(rail, { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: weeks, start: "top 72%", end: "bottom 72%", scrub: 0.5 } });
+                        steps.forEach((s) => gsap.from(s, { opacity: 0, y: 16, duration: 0.8, ease, scrollTrigger: { trigger: s, start: "top 86%", once: true } }));
+                    }
+                }
+
+                return () => {
+                    splits.forEach((s) => s.revert());
+                    root.classList.remove("js-motion");
+                };
             });
 
             const refresh = () => ScrollTrigger.refresh();

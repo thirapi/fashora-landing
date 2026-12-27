@@ -12,6 +12,7 @@ import kasirImg from "../../public/assets/shots/kasir-tablet.webp";
 import strideImg from "../../public/assets/shots/tpl-stride.webp";
 import pastelaImg from "../../public/assets/shots/tpl-pastela.webp";
 import klowongImg from "../../public/assets/shots/tpl-klowong.webp";
+import mistakeImg from "../../public/assets/shots/tpl-mistake.webp";
 import dashImg from "../../public/assets/shots/dashboard-laptop.webp";
 import type { StaticImageData } from "next/image";
 import { withBase } from "@/lib/base";
@@ -31,8 +32,8 @@ export const META = {
 
 export const NAV = [
     { href: "#cara-kerja", label: "Cara kerja" },
-    { href: "#harga", label: "Harga" },
     { href: "#desain", label: "Desain" },
+    { href: "#harga", label: "Harga" },
     { href: "#tanya", label: "Tanya jawab" },
 ];
 export const NAV_CTA = "Chat WhatsApp";
@@ -153,7 +154,7 @@ export const HOW = {
         {
             t: "Kasir di HP, tablet, atau laptop",
             d: "Dibuka lewat browser di perangkat yang sudah ada. Cari barang, pilih ukuran, bayar tunai, QRIS, atau debit, lalu cetak struk.",
-            points: ["Diskon dan PPN dihitung otomatis", "Bisa cetak struk di printer thermal 58/80 mm", "Setiap transaksi tercatat atas nama kasir", "Tidak perlu membeli mesin kasir"],
+            points: ["Diskon dan PPN dihitung otomatis", "Bisa cetak struk di printer thermal 58/80 mm", "Setiap transaksi tercatat atas nama kasir", "Tidak perlu membeli mesin kasir"],
             img: kasirImg,
             alt: "Kasir di tablet: keranjang berisi kaos, jeans, dan topi dengan PPN 11%, dan kartu produk berfoto dengan harga dan stok",
         },
@@ -203,11 +204,18 @@ export const PRICING = {
             featured: true,
         },
     ],
-    team: { t: PACKAGE.groups[2].t, items: PACKAGE.groups[2].items },
-    processTitle: "Tayang dalam sekitar tiga minggu",
+};
+
+/** Di bawah kartu harga: yang didapat tim, urutan tiga minggu, dan yang dibutuhkan dari klien.
+ *  Nada: mengajak, bukan menyuruh ("Dari Anda, cukup ini", bukan "Yang perlu Anda siapkan"). */
+export const PROCESS = {
+    teamTitle: PACKAGE.groups[2].t,
+    team: PACKAGE.groups[2].items,
+    title: "Tayang dalam sekitar tiga minggu",
     steps: STEPS,
-    needsTitle: "Yang perlu Anda siapkan",
+    needsTitle: "Dari Anda, cukup ini",
     needs: NEEDS,
+    needsNote: "Sisanya kami yang kerjakan.",
 };
 
 export const DESIGNS = {
@@ -235,6 +243,13 @@ export const DESIGNS = {
             desc: "Tampilan tenang dengan foto kain yang bisa diperbesar dan tabel detail produk, cocok untuk toko batik, tenun, dan wastra.",
             img: klowongImg,
             demo: withBase("/demo/klowong/"),
+        },
+        {
+            name: "Mistake",
+            kind: "Streetwear",
+            desc: "Foto kampanye penuh layar dengan harga di tiap foto, rilis koleksi, dan halaman berita, cocok untuk merek streetwear yang hidup dari drop.",
+            img: mistakeImg,
+            demo: "https://thirapi.github.io/mistake/",
         },
     ],
     demoLabel: "Buka demo",

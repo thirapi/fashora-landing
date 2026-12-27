@@ -40,7 +40,7 @@ export const PRICES = {
         unit: "tahun pertama",
         renewal: "Tahun berikutnya Rp6.000.000/tahun.",
         // Selisih dari membeli dua paket terpisah: 2.999.999 + 5.999.999 − 6.999.999; (2 jt + 5 jt) − 6 jt.
-        items: ["Semua isi paket website & toko online", "Semua isi paket kasir & pembukuan", "Hemat Rp2.000.000 di tahun pertama", "Hemat Rp1.000.000 setiap tahun berikutnya"],
+        items: ["Semua isi paket website & toko online", "Semua isi paket kasir & pembukuan", "Hemat Rp2.000.000 di tahun pertama", "Hemat Rp1.000.000 setiap tahun berikutnya"],
     },
 };
 
@@ -135,7 +135,7 @@ export const PACKAGE = {
         },
         {
             t: "Kasir & pembukuan",
-            items: ["Kasir di HP, tablet, atau laptop", "Stok per ukuran", "Diskon & PPN otomatis", "Tunai, QRIS, debit", "Struk printer thermal 58/80 mm", "Kulakan & utang ke grosir", "Laporan untung-rugi & neraca", "Semua cabang dalam satu akun"],
+            items: ["Kasir di HP, tablet, atau laptop", "Stok per ukuran", "Diskon & PPN otomatis", "Tunai, QRIS, debit", "Struk printer thermal 58/80 mm", "Kulakan & utang ke grosir", "Laporan untung-rugi & neraca", "Semua cabang dalam satu akun"],
         },
         { t: "Untuk tim Anda", items: ["Editor website tanpa koding", "Dasbor pengunjung", "Hak akses kasir & pemilik", "Input konten & pelatihan"] },
     ],
@@ -151,16 +151,16 @@ export const TEMPLATES: Template[] = [
     { name: "Silk & Stone", kind: "Tekstil & fesyen", domain: "", img: silkImg },
     { name: "Haven", kind: "Ritel", domain: "", img: havenImg },
 ];
-export const TEMPLATE_NOTE = "Contoh memakai merek fiktif, bukan klien.";
+export const TEMPLATE_NOTE = "Stride, Pastela, dan Klowong memakai merek fiktif. Mistake adalah pratinjau untuk merek streetwear asli.";
 
 export const STEPS = [
     { when: "Minggu 1", t: "Rapat awal", d: "Kami pelajari brand, koleksi, dan pembeli Anda." },
-    { when: "Minggu 1", t: "Materi", d: "Anda kirim logo, foto, dan daftar produk." },
-    { when: "Minggu 2", t: "Pembangunan", d: "Website dibangun, kasir disiapkan; Anda meninjau." },
-    { when: "Minggu 3", t: "Peluncuran", d: "Uji, pelatihan tim toko, lalu tayang." },
+    { when: "Minggu 1", t: "Materi", d: "Logo, foto, dan daftar produk kami kumpulkan bersama Anda." },
+    { when: "Minggu 2", t: "Pembangunan", d: "Website dibangun dan kasir disiapkan, Anda tinggal meninjau." },
+    { when: "Minggu 3", t: "Peluncuran", d: "Uji coba, pelatihan tim toko, lalu tayang." },
 ];
 
-export const NEEDS = ["Logo & materi merek", "Daftar produk, ukuran, harga & foto", "Satu penanggung jawab", "2 jam pelatihan"];
+export const NEEDS = ["Logo & materi merek", "Daftar produk, ukuran, harga & foto", "Satu orang penghubung dari tim Anda", "Sekitar 2 jam untuk pelatihan"];
 
 export const PRICE_SEC = {
     title: "Harga",
