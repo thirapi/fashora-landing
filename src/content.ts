@@ -151,7 +151,7 @@ export const TEMPLATES: Template[] = [
     { name: "Silk & Stone", kind: "Tekstil & fesyen", domain: "", img: silkImg },
     { name: "Haven", kind: "Ritel", domain: "", img: havenImg },
 ];
-export const TEMPLATE_NOTE = "Contoh memakai merek fiktif, bukan klien.";
+export const TEMPLATE_NOTE = "Stride, Pastela, dan Klowong memakai merek fiktif. Mistake adalah pratinjau untuk merek streetwear asli.";
 
 export const STEPS = [
     { when: "Minggu 1", t: "Rapat awal", d: "Kami pelajari brand, koleksi, dan pembeli Anda." },

@@ -12,6 +12,7 @@ import kasirImg from "../../public/assets/shots/kasir-tablet.webp";
 import strideImg from "../../public/assets/shots/tpl-stride.webp";
 import pastelaImg from "../../public/assets/shots/tpl-pastela.webp";
 import klowongImg from "../../public/assets/shots/tpl-klowong.webp";
+import mistakeImg from "../../public/assets/shots/tpl-mistake.webp";
 import dashImg from "../../public/assets/shots/dashboard-laptop.webp";
 import type { StaticImageData } from "next/image";
 import { withBase } from "@/lib/base";
@@ -242,6 +243,13 @@ export const DESIGNS = {
             desc: "Tampilan tenang dengan foto kain yang bisa diperbesar dan tabel detail produk, cocok untuk toko batik, tenun, dan wastra.",
             img: klowongImg,
             demo: withBase("/demo/klowong/"),
+        },
+        {
+            name: "Mistake",
+            kind: "Streetwear",
+            desc: "Foto kampanye penuh layar dengan harga di tiap foto, rilis koleksi, dan halaman berita, cocok untuk merek streetwear yang hidup dari drop.",
+            img: mistakeImg,
+            demo: "https://thirapi.github.io/mistake/",
         },
     ],
     demoLabel: "Buka demo",
