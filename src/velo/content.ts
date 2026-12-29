@@ -62,6 +62,16 @@ export const HERO = {
     ],
 };
 
+/** Film brand (Brand Video 16x9, dikompres ke 720p ±9 MB; diunduh hanya saat diputar). Teks di dalam video berbahasa Inggris. */
+export const FILM = {
+    label: "Video Fashora",
+    src: withBase("/assets/film/fashora-film-720.mp4"),
+    poster: withBase("/assets/film/fashora-film-poster.webp"),
+    title: "Kenapa koleksi Anda butuh tempat\u00a0sendiri",
+    length: "Video 1 menit, dengan suara",
+    heroLink: "Tonton video 1\u00a0menit",
+};
+
 /** Isi layar ponsel: contoh toko online klien (merek ilustrasi). */
 export const APP_SCREEN = {
     store: "Nusantara",

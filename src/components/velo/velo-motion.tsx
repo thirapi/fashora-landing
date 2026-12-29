@@ -40,7 +40,7 @@ export function VeloMotion({ rootId }: { rootId: string }) {
                     // Judul per kata: dari kabur 12px, turun 28px, transparan; jeda 0,05 dtk antar kata.
                     .from($("[data-split] .w"), { y: 28, opacity: 0, filter: "blur(12px)", duration: 1, stagger: 0.05, ease, clearProps: "filter" }, 0.25)
                     .from($(".vl-hero .lead"), { y: 16, opacity: 0, duration: 0.9, ease }, 0.75)
-                    .from($(".vl-hero .copy > .vl-btn"), { y: 16, opacity: 0, duration: 0.9, ease }, 0.9)
+                    .from($(".vl-hero .copy > .acts"), { y: 16, opacity: 0, duration: 0.9, ease }, 0.9)
                     // Perangkat naik dari bawah sambil membesar sedikit. Ponsel dianimasikan di dalam [data-tilt]
                     // supaya tidak bentrok dengan tween scroll yang memiringkan [data-tilt].
                     .from($(".vl-hero .vl-desk"), { y: 260, scale: 0.94, opacity: 0, duration: 1.5, ease }, 0.55)

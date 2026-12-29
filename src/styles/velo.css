@@ -519,3 +519,37 @@
     .vl-process .n { grid-row: 1 / span 3; margin: 0; }
     .vl-process .weeks small { padding-top: 2px; }
 }
+
+/* ---- Hero: tautan video + video brand ---- */
+.vl-hero .acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px; }
+.vl .film-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); font-weight: 500; text-decoration: none; }
+.vl .film-link .dot { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--brand); color: var(--brand); transition: background-color .2s, color .2s; }
+.vl .film-link svg { width: 13px; height: 13px; fill: currentColor; margin-left: 2px; }
+.vl .film-link:hover .dot { background: var(--brand); color: #fff; }
+
+.vl-film { padding-block: 40px 24px; scroll-margin-top: 80px; }
+.vl-film .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 32px; overflow: hidden; background: var(--brand-deep); box-shadow: 0 30px 60px -30px rgba(var(--shadow),.35); }
+.vl-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vl-film .play { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-start; gap: 16px; padding: 40px; border: 0; cursor: pointer; color: #fff; text-align: left; font: inherit;
+    background: linear-gradient(to top, rgba(40,0,20,.55), rgba(40,0,20,0) 55%); }
+.vl-film .play .dot { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: #fff; color: var(--brand); flex: none; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.vl-film .play svg { width: 26px; height: 26px; fill: currentColor; margin-left: 4px; }
+.vl-film .play:hover .dot { transform: scale(1.08); }
+.vl-film .play:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+.vl-film .play .txt { display: grid; gap: 4px; max-width: 18em; }
+.vl-film .play b { font-family: var(--display); font-weight: 500; font-size: 32px; line-height: 1.05; }
+.vl-film .play small { font-size: 15px; opacity: .85; }
+@media (max-width: 959px) {
+    .vl-film .frame { border-radius: 24px; }
+    .vl-film .play { padding: 24px; }
+    .vl-film .play b { font-size: 26px; }
+}
+@media (max-width: 599px) {
+    .vl-film { padding-block: 24px 16px; }
+    .vl-film .frame { border-radius: 18px; }
+    .vl-film .play { padding: 16px; gap: 12px; align-items: flex-end; }
+    .vl-film .play .dot { width: 52px; height: 52px; }
+    .vl-film .play svg { width: 20px; height: 20px; }
+    .vl-film .play b { font-size: 21px; }
+    .vl-film .play small { font-size: 13px; }
+}

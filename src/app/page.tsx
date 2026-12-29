@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Amarna, Cormorant_Garamond, Jost } from "next/font/google";
 import { Close, Designs, Faq, Footer, Header, Hero, How, Pricing, Sticky, Why, Wanted } from "@/components/velo/sections";
+import { Film } from "@/components/velo/film";
 import { VeloMotion } from "@/components/velo/velo-motion";
 import { Tracker } from "@/components/tracker";
 import { WA_NUMBER } from "@/lib/whatsapp";
@@ -45,6 +46,7 @@ export default function FashoraPage() {
             <Header number={wa} />
             <main>
                 <Hero number={wa} />
+                <Film />
                 <Wanted />
                 <Why />
                 <How />

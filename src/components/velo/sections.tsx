@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { WaLink } from "@/components/wa-link";
 import { rich } from "@/lib/rich";
 import { formatWhatsapp } from "@/lib/whatsapp";
-import { APP_SCREEN, BRAND, PROCESS, DESK_SCREEN, CLOSE, DESIGNS, FAQ, FOOTER, HERO, HOW, img, NAV, NAV_CTA, PRICING, STICKY, WA, WANTED, WHY } from "@/velo/content";
+import { APP_SCREEN, BRAND, PROCESS, DESK_SCREEN, CLOSE, DESIGNS, FAQ, FILM, FOOTER, HERO, HOW, img, NAV, NAV_CTA, PRICING, STICKY, WA, WANTED, WHY } from "@/velo/content";
 import * as I from "@/components/velo/icons";
 
 // Bagian halaman /v2. Semua statis (server component); gerak & interaksi ditambahkan oleh velo-motion.tsx lewat data-attribute.
@@ -211,9 +211,15 @@ export function Hero({ number }: { number: string }) {
                     ))}
                 </h1>
                 <p className="lead">{HERO.lead}</p>
-                <Wa cta="hero" message={WA.hero} number={number}>
-                    {HERO.cta}
-                </Wa>
+                <div className="acts">
+                    <Wa cta="hero" message={WA.hero} number={number}>
+                        {HERO.cta}
+                    </Wa>
+                    <a className="film-link" href="#film">
+                        <span className="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+                        {FILM.heroLink}
+                    </a>
+                </div>
             </div>
             <div className="stage">
                 <ul className="chats">
