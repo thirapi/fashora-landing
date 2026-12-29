@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { FILM } from "@/velo/content";
 
 /** Video brand Fashora. `preload="none"`: tidak ada byte video yang diunduh sampai pengunjung menekan putar,
- *  jadi halaman tetap seringan sebelumnya. Video berhenti sendiri bila digulir keluar layar. */
+ *  jadi halaman tetap seringan sebelumnya. Tautan "#film" (di hero) langsung memutar video sambil menggulir ke sini,
+ *  agar pengunjung tidak perlu klik dua kali. Video berhenti sendiri bila digulir keluar layar. */
 export function Film() {
     const ref = useRef<HTMLVideoElement>(null);
     const [started, setStarted] = useState(false);
@@ -12,8 +13,11 @@ export function Film() {
     useEffect(() => {
         const v = ref.current;
         if (!v || !started) return;
+        // Jeda hanya setelah video sempat terlihat: saat diputar dari tautan hero, video masih di luar layar selama digulir.
+        let seen = false;
         const io = new IntersectionObserver(([e]) => {
-            if (!e.isIntersecting && !v.paused) v.pause();
+            if (e.isIntersecting) seen = true;
+            else if (seen && !v.paused) v.pause();
         }, { threshold: 0.25 });
         io.observe(v);
         return () => io.disconnect();
@@ -23,6 +27,15 @@ export function Film() {
         setStarted(true);
         ref.current?.play().catch(() => {});
     };
+
+    // play() harus dipanggil langsung di dalam klik agar browser mengizinkan suara.
+    useEffect(() => {
+        const onClick = (e: MouseEvent) => {
+            if ((e.target as Element | null)?.closest?.('a[href="#film"]')) play();
+        };
+        document.addEventListener("click", onClick);
+        return () => document.removeEventListener("click", onClick);
+    }, []);
 
     return (
         <section className="vl-film" id="film" aria-label={FILM.label}>

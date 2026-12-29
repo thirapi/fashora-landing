@@ -553,3 +553,4 @@
     .vl-film .play b { font-size: 21px; }
     .vl-film .play small { font-size: 13px; }
 }
+@media (prefers-reduced-motion: no-preference) { html:has(.vl) { scroll-behavior: smooth; } }
