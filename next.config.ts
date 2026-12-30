@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
-// GITHUB_PAGES=true: situs dibangun jadi file statis (folder out/) untuk GitHub Pages di
-// https://thirapi.github.io/fashora-landing/. Tanpa variabel itu, build tetap seperti biasa (server Node).
+// GITHUB_PAGES=true: situs dibangun jadi file statis (folder out/) untuk GitHub Pages.
+// Di domain sendiri (https://fashora.exantara.com) situs ada di akar, jadi PAGES_BASE_PATH="" (diatur di workflow).
+// Tanpa PAGES_BASE_PATH tetap "/fashora-landing" untuk alamat lama thirapi.github.io/fashora-landing/.
+// Tanpa GITHUB_PAGES, build tetap seperti biasa (server Node).
 const isPages = process.env.GITHUB_PAGES === "true";
-const basePath = isPages ? "/fashora-landing" : "";
+const basePath = isPages ? (process.env.PAGES_BASE_PATH ?? "/fashora-landing") : "";
 
 const nextConfig: NextConfig = isPages
     ? {

@@ -29,6 +29,9 @@ jobs:
       - run: npm run build
         env:
           GITHUB_PAGES: "true"
+          # Domain sendiri: situs di akar domain, dan alamat ini dipakai untuk canonical & pratinjau link.
+          PAGES_BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: https://fashora.exantara.com
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
